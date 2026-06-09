@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 14 — Tech Spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#DDDDD8; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#F5F5F0;
+    display:grid;
+    /* Engineering schematic: left margin column + main content + right margin column */
+    grid-template-columns:52px 1fr 52px;
+    grid-template-rows:64px 1fr 64px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* === HAIRLINE GRID OVERLAY — schematic graph paper === */
+  .grid-bg {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size:54px 54px;
+    pointer-events:none; z-index:0;
+  }
+  /* Slightly stronger grid lines every 3 cells */
+  .grid-bg-major {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px);
+    background-size:162px 162px;
+    pointer-events:none; z-index:0;
+  }
+
+  /* === MARGIN COLUMNS — tick marks, part codes === */
+  .margin-left {
+    grid-column:1/2; grid-row:1/4;
+    border-right:1px solid #BBBBAA;
+    position:relative; z-index:2;
+    display:flex; flex-direction:column;
+    align-items:center;
+    padding:64px 0;
+    gap:0;
+  }
+  .margin-right {
+    grid-column:3/4; grid-row:1/4;
+    border-left:1px solid #BBBBAA;
+    position:relative; z-index:2;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+  }
+  .margin-code {
+    font-family:'Space Mono', monospace;
+    font-size:8px;
+    color:#BBBBAA;
+    letter-spacing:1px;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    white-space:nowrap;
+    user-select:none;
+  }
+  /* Tick marks in margin */
+  .tick {
+    width:10px; height:1px;
+    background:#BBBBAA;
+    position:absolute;
+  }
+
+  /* === HEADER ROW — schematic title block === */
+  .header-row {
+    grid-column:2/3; grid-row:1/2;
+    border-bottom:1px solid #999990;
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns:auto 1fr auto auto;
+    align-items:center;
+    gap:0;
+    padding:0 24px;
+  }
+  .hdr-part {
+    font-family:'Space Mono', monospace;
+    font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; color:#999990;
+    padding-right:20px;
+    border-right:1px solid #CCCCCC;
+    margin-right:20px;
+  }
+  .hdr-title {
+    font-family:'Space Mono', monospace;
+    font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; color:#555550;
+  }
+  .hdr-rev {
+    font-family:'Space Mono', monospace;
+    font-size:9px; letter-spacing:1.5px;
+    color:#999990;
+    margin-left:20px;
+    padding-left:20px;
+    border-left:1px solid #CCCCCC;
+  }
+  .hdr-count {
+    font-family:'Space Mono', monospace;
+    font-size:11px; font-weight:700;
+    color:#FF4500; /* signal orange — the single accent */
+    margin-left:20px;
+    padding-left:20px;
+    border-left:1px solid #CCCCCC;
+  }
+
+  /* === MAIN CONTENT AREA — schematic zones === */
+  .main-area {
+    grid-column:2/3; grid-row:2/3;
+    position:relative; z-index:1;
+    display:grid;
+    /* Two schematic zones: problem definition (top) + data block (bottom) */
+    grid-template-rows:auto 1fr auto;
+    padding:36px 40px 28px;
+    gap:24px;
+  }
+
+  /* ZONE A: Section label + heading */
+  .zone-a {
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .zone-label {
+    display:flex; align-items:center; gap:14px;
+  }
+  .zone-id {
+    font-family:'Space Mono', monospace;
+    font-size:9px; font-weight:700;
+    letter-spacing:2px;
+    color:#FF4500;
+    background:#FFF0EA;
+    border:1px solid #FF4500;
+    padding:3px 10px;
+    flex-shrink:0;
+  }
+  .zone-rule {
+    flex:1; height:1px; background:#CCCCCC;
+  }
+  .zone-name {
+    font-family:'Space Mono', monospace;
+    font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; color:#999990;
+    flex-shrink:0;
+  }
+  .main-heading {
+    font-family:'Space Grotesk', sans-serif;
+    font-size:52px; font-weight:700;
+    line-height:1.14; letter-spacing:-0.5px;
+    color:#111110;
+  }
+  .main-heading span { color:#FF4500; }
+
+  /* ZONE B: Spec data rows — like an engineering BOM (Bill of Materials) */
+  .zone-b {
+    display:flex; flex-direction:column;
+    border:1px solid #CCCCCC;
+    background:#FFFFFF;
+  }
+  .spec-row {
+    display:grid;
+    grid-template-columns:180px 1fr auto;
+    border-bottom:1px solid #EBEBEB;
+    padding:14px 20px;
+    align-items:center;
+    gap:20px;
+  }
+  .spec-row:last-child { border-bottom:none; }
+  .spec-key {
+    font-family:'Space Mono', monospace;
+    font-size:10px; letter-spacing:1.5px;
+    text-transform:uppercase; color:#999990;
+  }
+  .spec-val {
+    font-family:'DM Sans', sans-serif;
+    font-size:17px; font-weight:400;
+    color:#222220; line-height:1.4;
+  }
+  .spec-status {
+    font-family:'Space Mono', monospace;
+    font-size:9px; font-weight:700;
+    letter-spacing:1px;
+    color:#FF4500;
+    border:1px solid #FF4500;
+    padding:2px 8px;
+    white-space:nowrap;
+  }
+  .spec-status.ok { color:#00996A; border-color:#00996A; }
+
+  /* ZONE C: Footer / title block */
+  .zone-c {
+    display:flex; align-items:center;
+    justify-content:space-between;
+    border-top:1px solid #CCCCCC;
+    padding-top:16px;
+  }
+  .footer-meta {
+    font-family:'Space Mono', monospace;
+    font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; color:#AAAAAA;
+  }
+  .footer-cta {
+    font-family:'Space Mono', monospace;
+    font-size:10px; font-weight:700;
+    letter-spacing:1px;
+    color:#111110;
+  }
+
+  /* === FOOTER ROW === */
+  .footer-row {
+    grid-column:2/3; grid-row:3/4;
+    border-top:1px solid #999990;
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns:1fr auto auto auto;
+    align-items:center;
+    padding:0 24px;
+    gap:20px;
+  }
+  .ftr-copy {
+    font-family:'Space Mono', monospace;
+    font-size:8px; letter-spacing:1.5px;
+    text-transform:uppercase; color:#BBBBAA;
+  }
+  .ftr-cell {
+    font-family:'Space Mono', monospace;
+    font-size:8px; letter-spacing:1px;
+    color:#BBBBAA;
+    padding-left:20px;
+    border-left:1px solid #CCCCCC;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(0,0,0,0.30); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-bg"></div>
+  <div class="grid-bg-major"></div>
+
+  <!-- Left margin: tick codes -->
+  <div class="margin-left">
+    <span class="margin-code">GTM-DOC-2026-REV-04</span>
+  </div>
+
+  <!-- Right margin -->
+  <div class="margin-right">
+    <span class="margin-code">HOSPITALITY-SAAS · SHEET 01</span>
+  </div>
+
+  <!-- Header row: schematic title block -->
+  <div class="header-row">
+    <span class="hdr-part">DOC-GTM-001</span>
+    <span class="hdr-title">Hospitality SaaS — Lead Generation Analysis</span>
+    <span class="hdr-rev">REV 04</span>
+    <span class="hdr-count">01 / 11</span>
+  </div>
+
+  <!-- Main content: zoned schematic -->
+  <div class="main-area">
+    <div class="zone-a">
+      <div class="zone-label">
+        <span class="zone-id">ZONE A.1</span>
+        <div class="zone-rule"></div>
+        <span class="zone-name">Problem Definition</span>
+      </div>
+      <h1 class="main-heading">Lead Magnets Attracting<br>the <span>Wrong Hoteliers</span></h1>
+    </div>
+
+    <!-- Spec data rows — like an engineering BOM -->
+    <div class="zone-b">
+      <div class="spec-row">
+        <span class="spec-key">ROOT CAUSE</span>
+        <span class="spec-val">Optimising for downloads, not purchase intent</span>
+        <span class="spec-status">CRITICAL</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">IMPACT</span>
+        <span class="spec-val">Pipeline filled with low-intent leads costing you demos</span>
+        <span class="spec-status">HIGH</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">CONVERSION GAP</span>
+        <span class="spec-val">eBooks convert at 2–5% vs. calculators at 15–30%</span>
+        <span class="spec-status ok">FIXABLE</span>
+      </div>
+    </div>
+
+    <div class="zone-c">
+      <span class="footer-meta">HOSPITALITY-SAAS-GTM · 2026</span>
+      <span class="footer-cta">SWIPE TO SEE SPEC →</span>
+    </div>
+  </div>
+
+  <!-- Footer row -->
+  <div class="footer-row">
+    <span class="ftr-copy">© 2026 HOSPITALITY-SAAS-GTM. CONFIDENTIAL.</span>
+    <span class="ftr-cell">SHEET 1 OF 11</span>
+    <span class="ftr-cell">SCALE: 1:1</span>
+    <span class="ftr-cell">FORMAT: 1080×1080</span>
+  </div>
+</div>
+
+<div class="label">Style 14 — Tech Spec</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

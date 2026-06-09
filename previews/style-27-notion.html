@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 27 — Notion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#FFFFFF;
+    display:flex;
+    font-family:'Inter', system-ui, sans-serif;
+    color:#37352F;
+  }
+
+  /* ============================================================
+     NOTION STYLE — Knowledge base / PKM document aesthetic
+     Structural DNA:
+     1. Left sidebar (page tree, workspace nav)
+     2. Topbar (breadcrumb + actions)
+     3. Page icon + H1 title
+     4. Page properties table (key-value rows)
+     5. Callout blocks (colored bg + icon + text) — THE signature
+     No other style has this sidebar + properties + callout anatomy.
+  ============================================================ */
+
+  /* === LEFT SIDEBAR === */
+  .sidebar {
+    width:240px; flex-shrink:0;
+    background:#F7F7F5;
+    border-right:1px solid #E8E8E6;
+    display:flex; flex-direction:column;
+    padding:20px 0;
+  }
+  .sidebar-header {
+    padding:0 14px 14px;
+    border-bottom:1px solid #E8E8E6;
+    margin-bottom:6px;
+  }
+  .workspace-name {
+    font-size:13px; font-weight:600; color:#37352F;
+    display:flex; align-items:center; gap:8px;
+  }
+  .ws-icon {
+    width:22px; height:22px; border-radius:4px;
+    background:#2D6CE6;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700; color:#FFFFFF;
+    flex-shrink:0;
+  }
+  .sidebar-nav { padding:0 6px; }
+  .nav-item {
+    display:flex; align-items:center; gap:8px;
+    padding:5px 8px; border-radius:4px;
+    font-size:13px; color:#37352F;
+    margin-bottom:1px;
+  }
+  .nav-item.active { background:#E8E8E6; font-weight:500; }
+  .nav-item.sub { padding-left:28px; }
+  .nav-item.muted { color:#9B9A97; font-size:12px; }
+  .nav-icon { font-size:14px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-count {
+    margin-left:auto;
+    background:#E8E8E6; border-radius:3px;
+    padding:1px 6px; font-size:11px; color:#9B9A97;
+  }
+  .sidebar-sep { height:1px; background:#E8E8E6; margin:6px 6px; }
+
+  /* === MAIN CONTENT === */
+  .main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+
+  /* Topbar */
+  .notion-topbar {
+    height:50px; flex-shrink:0;
+    border-bottom:1px solid #E8E8E6;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 36px 0 28px;
+  }
+  .breadcrumb {
+    display:flex; align-items:center; gap:6px;
+    font-size:13px; color:#9B9A97;
+  }
+  .breadcrumb .current { color:#37352F; font-weight:500; }
+  .bc-sep { color:#C8C6C0; font-size:12px; }
+  .topbar-right { display:flex; align-items:center; gap:10px; }
+  .btn {
+    font-size:12px; font-weight:500; color:#37352F;
+    padding:5px 12px; border-radius:4px;
+    background:#F0F0EE; border:1px solid #E8E8E6;
+  }
+  .btn-primary { background:#2D6CE6; color:#FFFFFF; border-color:#2D6CE6; }
+  .slide-num { font-size:12px; font-weight:600; color:#9B9A97; background:#F0F0EE; border-radius:20px; padding:4px 12px; }
+
+  /* === PAGE CONTENT === */
+  .page { flex:1; padding:40px 60px 28px 48px; display:flex; flex-direction:column; overflow:hidden; }
+  .page-icon { font-size:60px; line-height:1; margin-bottom:10px; }
+  .page-h1 {
+    font-size:38px; font-weight:700; color:#37352F;
+    letter-spacing:-0.8px; line-height:1.15;
+    margin-bottom:16px;
+  }
+
+  /* Page properties */
+  .props {
+    border-top:1px solid #E8E8E6;
+    border-bottom:1px solid #E8E8E6;
+    padding:12px 0; margin-bottom:20px; flex-shrink:0;
+  }
+  .prop {
+    display:flex; align-items:center;
+    padding:4px 0; font-size:14px;
+  }
+  .prop-key {
+    width:150px; flex-shrink:0;
+    color:#9B9A97; display:flex; align-items:center; gap:6px;
+  }
+  .prop-val { display:flex; align-items:center; gap:8px; color:#37352F; }
+  .chip {
+    border-radius:4px; padding:2px 8px;
+    font-size:13px; font-weight:500;
+    background:#EEF2FC; color:#2D6CE6;
+  }
+  .chip.green { background:#EDF3EB; color:#1D9642; }
+  .chip.gray { background:#F0F0EE; color:#6B6B6B; }
+  .chip.orange { background:#FFF3E8; color:#D87300; }
+  .mini-avatar {
+    width:20px; height:20px; border-radius:50%;
+    background:#2D6CE6;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; color:#FFFFFF;
+  }
+
+  /* === CALLOUT BLOCKS — structural signature === */
+  .callouts { flex:1; display:flex; flex-direction:column; gap:10px; }
+  .callout {
+    flex:1; border-radius:6px;
+    padding:14px 18px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .co-yellow { background:#FBF3DB; }
+  .co-blue   { background:#EEF2FC; }
+  .co-green  { background:#EDF3EB; }
+  .co-red    { background:#FDECEA; }
+  .co-icon { font-size:20px; flex-shrink:0; margin-top:2px; line-height:1; }
+  .co-body { flex:1; }
+  .co-title { font-size:15px; font-weight:600; color:#37352F; margin-bottom:4px; }
+  .co-text { font-size:13px; color:#37352F; line-height:1.65; }
+  .co-text strong { font-weight:600; }
+  .inline-code {
+    background:rgba(135,131,120,0.15); border-radius:3px;
+    padding:1px 5px; font-family:'SF Mono', monospace;
+    font-size:12px; color:#37352F;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Left sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="workspace-name">
+        <div class="ws-icon">M</div>
+        Mehul Shah
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item"><span class="nav-icon">🔍</span>Search</div>
+      <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+      <div class="nav-item"><span class="nav-icon">📥</span>Inbox</div>
+      <div class="sidebar-sep"></div>
+      <div class="nav-item"><span class="nav-icon">📁</span>GTM Playbooks</div>
+      <div class="nav-item sub active"><span class="nav-icon">📊</span>Lead Magnet Audit<span class="nav-count">11</span></div>
+      <div class="nav-item sub muted"><span class="nav-icon">📄</span>Channel Strategy</div>
+      <div class="nav-item sub muted"><span class="nav-icon">📄</span>ICP Definitions</div>
+      <div class="nav-item sub muted"><span class="nav-icon">📄</span>Funnel Benchmarks</div>
+      <div class="sidebar-sep"></div>
+      <div class="nav-item muted"><span class="nav-icon">📁</span>Research & Data</div>
+      <div class="nav-item muted"><span class="nav-icon">📁</span>Client Engagements</div>
+      <div class="sidebar-sep"></div>
+      <div class="nav-item muted"><span class="nav-icon">🗑</span>Trash</div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="notion-topbar">
+      <div class="breadcrumb">
+        <span>GTM Playbooks</span>
+        <span class="bc-sep">/</span>
+        <span class="current">Lead Magnet Audit Framework</span>
+      </div>
+      <div class="topbar-right">
+        <span class="btn">Edit</span>
+        <span class="btn btn-primary">Share</span>
+        <span class="slide-num">01 / 11</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="page-icon">📊</div>
+      <h1 class="page-h1">Your Lead Magnets Are Attracting<br>the Wrong Hoteliers</h1>
+
+      <!-- Page properties -->
+      <div class="props">
+        <div class="prop">
+          <div class="prop-key">📌 Type</div>
+          <div class="prop-val"><span class="chip">GTM Framework</span></div>
+        </div>
+        <div class="prop">
+          <div class="prop-key">🚦 Status</div>
+          <div class="prop-val"><span class="chip green">✓ Published</span></div>
+        </div>
+        <div class="prop">
+          <div class="prop-key">👤 Author</div>
+          <div class="prop-val"><div class="mini-avatar">M</div> Mehul Shah</div>
+        </div>
+        <div class="prop">
+          <div class="prop-key">🏨 Industry</div>
+          <div class="prop-val"><span class="chip gray">Hospitality SaaS</span></div>
+        </div>
+      </div>
+
+      <!-- Callout blocks — structural signature -->
+      <div class="callouts">
+        <div class="callout co-yellow">
+          <span class="co-icon">💡</span>
+          <div class="co-body">
+            <div class="co-title">The Core Problem</div>
+            <div class="co-text">Most vendors optimise for <strong>download count</strong>. Winning vendors optimise for <strong>purchase intent</strong>. <span class="inline-code">Calc CVR: 15–30%</span> vs <span class="inline-code">eBook CVR: 2–5%</span> — that gap is your entire pipeline problem.</div>
+          </div>
+        </div>
+        <div class="callout co-blue">
+          <span class="co-icon">📋</span>
+          <div class="co-body">
+            <div class="co-title">4-Question Framework</div>
+            <div class="co-text">Every lead magnet must answer: <strong>Role specificity · Cost of inaction · Standalone value · Self-qualification</strong>. Fail one = you attract the wrong hotelier and waste your team's time.</div>
+          </div>
+        </div>
+        <div class="callout co-green">
+          <span class="co-icon">✅</span>
+          <div class="co-body">
+            <div class="co-title">What Works: Interactive Tools</div>
+            <div class="co-text">OTA Commission Calculators, PMS Switching Cost Tools, RevPAR Opportunity Models. Soft-gating (show first results free, require email for full report) increases lead volume <strong>30–50%</strong> vs hard-gating.</div>
+          </div>
+        </div>
+        <div class="callout co-red">
+          <span class="co-icon">⚠️</span>
+          <div class="co-body">
+            <div class="co-title">Stop Measuring Downloads</div>
+            <div class="co-text">Measure <strong>lead-to-demo conversion rate</strong>. 200 calculator downloads → 40 demos beats 2,000 eBook downloads → 4 demos. Every extra gate field cuts conversion by <strong>10–15%</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="label">Style 27 — Notion Document</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

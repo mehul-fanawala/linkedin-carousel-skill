@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 10 — Aurora Mesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #030510;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #08091A;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* === AURORA BACKGROUND MESH === */
+  /* Three radial gradient orbs layered — this IS the background */
+  .aurora-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .aurora-layer::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -150px;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(100, 60, 255, 0.45) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .aurora-layer::after {
+    content: '';
+    position: absolute;
+    bottom: -180px; right: -120px;
+    width: 640px; height: 640px;
+    background: radial-gradient(ellipse, rgba(0, 220, 180, 0.30) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .aurora-mid {
+    position: absolute;
+    top: 50%; right: 20%;
+    transform: translate(50%, -50%);
+    width: 480px; height: 480px;
+    background: radial-gradient(ellipse, rgba(220, 80, 255, 0.22) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Subtle noise grain overlay */
+  .noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === TOPBAR — glass pill === */
+  /* Unique: topbar is a floating glass pill, not a full-width bar */
+  .topbar-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 32px 80px 0;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-brand {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.40);
+  }
+  .topbar-count {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.80);
+  }
+
+  /* === MAIN BODY === */
+  .body {
+    flex: 1;
+    padding: 44px 80px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* TOP: eyebrow + heading */
+  .top-content {}
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(160, 120, 255, 0.90);
+    margin-bottom: 24px;
+  }
+  .main-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -1px;
+    color: #FFFFFF;
+    max-width: 880px;
+  }
+  .main-heading em {
+    font-style: normal;
+    /* Gradient text — the aurora signature */
+    background: linear-gradient(135deg, #A78BFF 0%, #00DCB4 60%, #B060FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* MIDDLE: subtitle */
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.5;
+    max-width: 680px;
+    margin-top: 20px;
+  }
+
+  /* BOTTOM: glassmorphism hook panel */
+  /* Unique element: the hook lives in a frosted glass card floating over the aurora */
+  .glass-hook {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    padding: 30px 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .glass-hook-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.80);
+    max-width: 740px;
+  }
+  .glass-hook-text strong {
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  .glass-hook-arrow {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(167, 139, 255, 0.90);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  /* === LABEL === */
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="aurora-layer"></div>
+  <div class="aurora-mid"></div>
+  <div class="noise"></div>
+
+  <!-- Floating topbar — not a full-width bar -->
+  <div class="topbar-wrap">
+    <span class="topbar-brand">Hospitality SaaS GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <div class="top-content">
+      <p class="eyebrow">GTM Strategy · 2026</p>
+      <h1 class="main-heading">Your Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <!-- Glassmorphism hook — THE structural signature of Style 10 -->
+    <div class="glass-hook">
+      <p class="glass-hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong> There's a big difference.</p>
+      <span class="glass-hook-arrow">Swipe →</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 10 — Aurora Mesh</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

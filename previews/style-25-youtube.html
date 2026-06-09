@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 25 — YouTube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#000; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#0F0F0F; /* YouTube dark mode — NOT pure black */
+    display:flex; flex-direction:column;
+  }
+
+  /* ============================================================
+     YOUTUBE STYLE — Looks like a YouTube video page (dark mode)
+     Structural DNA:
+     1. Video thumbnail card (the content IS the thumbnail)
+     2. Channel identity strip (avatar + name + subs + Subscribe btn)
+     3. Video title + description
+     4. Stats row (views, date, likes)
+     5. Comments section
+     No other style has this anatomy.
+  ============================================================ */
+
+  /* === TOPBAR — YouTube header bar === */
+  .topbar {
+    flex-shrink:0; height:60px;
+    background:#0F0F0F;
+    border-bottom:1px solid #272727;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 60px;
+  }
+  /* YouTube logo (wordmark approximation) */
+  .yt-logo {
+    display:flex; align-items:center; gap:8px;
+  }
+  .yt-icon {
+    width:36px; height:26px;
+    background:#FF0000;
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .yt-icon::after {
+    content:'';
+    width:0; height:0;
+    border-top:8px solid transparent;
+    border-bottom:8px solid transparent;
+    border-left:13px solid #FFFFFF;
+  }
+  .yt-wordmark {
+    font-family:'Roboto', sans-serif;
+    font-size:20px; font-weight:700;
+    color:#FFFFFF; letter-spacing:-0.5px;
+  }
+  .topbar-right {
+    display:flex; align-items:center; gap:20px;
+  }
+  .topbar-brand {
+    font-family:'Roboto', sans-serif;
+    font-size:13px; font-weight:400;
+    color:#AAAAAA;
+  }
+  .topbar-count {
+    font-family:'Roboto', sans-serif;
+    font-size:13px; font-weight:500;
+    color:#FFFFFF;
+    background:#272727;
+    border-radius:20px;
+    padding:5px 16px;
+  }
+
+  /* === BODY === */
+  .body {
+    flex:1;
+    padding:20px 60px 20px;
+    display:flex; flex-direction:column;
+    gap:0;
+    overflow:hidden;
+  }
+
+  /* === VIDEO THUMBNAIL CARD — THE structural signature ===
+     The headline content is inside a "video thumbnail" card.
+     Rounded corners, a duration badge, a subtle progress bar.
+     This looks like a YouTube video thumbnail. */
+  .video-thumbnail {
+    flex-shrink:0;
+    background:#272727;
+    border-radius:12px;
+    height:340px;
+    position:relative;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    justify-content:flex-end;
+    margin-bottom:16px;
+  }
+  /* Thumbnail gradient overlay — like YouTube thumbnail dark overlay for text */
+  .thumb-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,0.30) 40%,
+      rgba(0,0,0,0.85) 100%
+    );
+    z-index:1;
+  }
+  /* Thumbnail background — simulated content (could be subtle grid or pattern) */
+  .thumb-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(255,0,0,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 60%, rgba(255,80,0,0.10) 0%, transparent 45%),
+      #1A1A1A;
+  }
+  /* Duration badge — bottom right */
+  .duration-badge {
+    position:absolute; bottom:12px; right:12px;
+    background:rgba(0,0,0,0.85);
+    border-radius:4px;
+    padding:3px 7px;
+    font-family:'Roboto', sans-serif;
+    font-size:13px; font-weight:500;
+    color:#FFFFFF; z-index:3;
+  }
+  /* Category label — top left */
+  .thumb-category {
+    position:absolute; top:16px; left:16px;
+    background:#FF0000;
+    border-radius:4px;
+    padding:4px 12px;
+    font-family:'Roboto', sans-serif;
+    font-size:12px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase;
+    color:#FFFFFF; z-index:3;
+  }
+  /* Thumbnail headline — the big text on the "thumbnail" */
+  .thumb-headline {
+    position:relative; z-index:2;
+    padding:0 20px 16px;
+  }
+  .thumb-title {
+    font-family:'Roboto', sans-serif;
+    font-size:34px; font-weight:700;
+    line-height:1.2; color:#FFFFFF;
+    text-shadow:0 2px 8px rgba(0,0,0,0.60);
+  }
+  .thumb-title span { color:#FF6B6B; }
+  /* Red progress bar — watched 0% (this is the title card so unwatched) */
+  .progress-bar {
+    position:absolute; bottom:0; left:0;
+    height:4px; width:100%;
+    background:#FF0000;
+    border-radius:0 0 12px 12px;
+    transform:scaleX(0.08);
+    transform-origin:left;
+  }
+
+  /* === CHANNEL STRIP — below the thumbnail === */
+  .channel-strip {
+    display:flex; align-items:center; gap:14px;
+    padding:12px 0 12px;
+    border-bottom:1px solid #272727;
+    flex-shrink:0;
+  }
+  .channel-avatar {
+    width:44px; height:44px; border-radius:50%;
+    background:#FF0000;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Roboto', sans-serif;
+    font-size:18px; font-weight:700;
+    color:#FFFFFF; flex-shrink:0;
+  }
+  .channel-info { flex:1; }
+  .channel-name {
+    font-family:'Roboto', sans-serif;
+    font-size:15px; font-weight:500;
+    color:#FFFFFF;
+    display:flex; align-items:center; gap:8px;
+  }
+  .channel-check {
+    width:16px; height:16px; border-radius:50%;
+    background:#AAAAAA;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700;
+    color:#0F0F0F; flex-shrink:0;
+  }
+  .channel-subs {
+    font-family:'Roboto', sans-serif;
+    font-size:13px; font-weight:400;
+    color:#AAAAAA; margin-top:2px;
+  }
+  .subscribe-btn {
+    background:#FFFFFF;
+    border-radius:20px;
+    padding:9px 18px;
+    font-family:'Roboto', sans-serif;
+    font-size:14px; font-weight:500;
+    color:#0F0F0F; white-space:nowrap; flex-shrink:0;
+  }
+
+  /* === VIDEO TITLE + DESCRIPTION === */
+  .video-meta {
+    padding:12px 0 10px;
+    flex-shrink:0;
+  }
+  .video-title {
+    font-family:'Roboto', sans-serif;
+    font-size:20px; font-weight:700;
+    line-height:1.35; color:#FFFFFF;
+    margin-bottom:6px;
+  }
+  .video-stats {
+    display:flex; align-items:center; gap:12px;
+    font-family:'Roboto', sans-serif;
+    font-size:14px; font-weight:400;
+    color:#AAAAAA;
+    flex-wrap:wrap;
+  }
+  .stats-sep { color:#444; }
+  /* Like bar (the YouTube likes/dislikes progress bar) */
+  .like-bar-wrap {
+    margin-top:8px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .like-btn {
+    display:flex; align-items:center; gap:6px;
+    background:#272727; border-radius:20px;
+    padding:7px 16px;
+    font-family:'Roboto', sans-serif;
+    font-size:14px; font-weight:500;
+    color:#FFFFFF;
+  }
+
+  /* === COMMENTS SECTION — below video info === */
+  .comments-header {
+    font-family:'Roboto', sans-serif;
+    font-size:16px; font-weight:500;
+    color:#FFFFFF;
+    margin:12px 0 12px;
+    flex-shrink:0;
+  }
+  .comments-header span { color:#AAAAAA; font-weight:400; margin-left:8px; }
+  .comment {
+    display:flex; gap:12px;
+    margin-bottom:12px;
+    flex-shrink:0;
+  }
+  .comment-avatar {
+    width:40px; height:40px; border-radius:50%;
+    background:#444;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Roboto', sans-serif;
+    font-size:16px; font-weight:500;
+    color:#FFFFFF; flex-shrink:0;
+  }
+  .comment-body { flex:1; }
+  .comment-header {
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:4px;
+  }
+  .comment-name {
+    font-family:'Roboto', sans-serif;
+    font-size:13px; font-weight:500; color:#FFFFFF;
+  }
+  .comment-time {
+    font-family:'Roboto', sans-serif;
+    font-size:13px; color:#AAAAAA;
+  }
+  .comment-text {
+    font-family:'Roboto', sans-serif;
+    font-size:14px; font-weight:400;
+    line-height:1.55; color:#FFFFFF;
+  }
+  .comment-likes {
+    font-family:'Roboto', sans-serif;
+    font-size:13px; color:#AAAAAA;
+    margin-top:6px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .comment-likes .liked { color:#3EA6FF; }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.25); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- YouTube header bar -->
+  <div class="topbar">
+    <div class="yt-logo">
+      <div class="yt-icon"></div>
+      <span class="yt-wordmark">YouTube</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-brand">Hospitality SaaS GTM</span>
+      <span class="topbar-count">01 / 11</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- VIDEO THUMBNAIL CARD — THE structural signature -->
+    <div class="video-thumbnail">
+      <div class="thumb-bg"></div>
+      <div class="thumb-overlay"></div>
+      <span class="thumb-category">GTM Strategy</span>
+      <div class="thumb-headline">
+        <h1 class="thumb-title">Your Lead Magnets Are<br>Attracting the <span>Wrong Hoteliers</span></h1>
+      </div>
+      <span class="duration-badge">11:47</span>
+      <div class="progress-bar"></div>
+    </div>
+
+    <!-- Channel strip -->
+    <div class="channel-strip">
+      <div class="channel-avatar">M</div>
+      <div class="channel-info">
+        <div class="channel-name">Mehul Shah <span class="channel-check">✓</span></div>
+        <div class="channel-subs">42.8K subscribers</div>
+      </div>
+      <div class="subscribe-btn">Subscribe</div>
+    </div>
+
+    <!-- Video title + stats -->
+    <div class="video-meta">
+      <p class="video-title">The Hospitality SaaS Lead Magnet Problem — And it's costing you more than you think</p>
+      <div class="video-stats">
+        <span>284K views</span>
+        <span class="stats-sep">·</span>
+        <span>2 weeks ago</span>
+        <span class="stats-sep">·</span>
+        <span>#HospitalitySaaS #GTM #LeadGen</span>
+      </div>
+      <div class="like-bar-wrap">
+        <div class="like-btn">👍 12.4K</div>
+        <div class="like-btn" style="background:transparent;border:1px solid #444">👎</div>
+        <div class="like-btn" style="background:transparent;border:1px solid #444">↗ Share</div>
+      </div>
+    </div>
+
+    <!-- Comments section -->
+    <div class="comments-header">Comments <span>3.2K</span></div>
+
+    <div class="comment">
+      <div class="comment-avatar" style="background:#794BC4">S</div>
+      <div class="comment-body">
+        <div class="comment-header">
+          <span class="comment-name">Sarah Chen</span>
+          <span class="comment-time">1 week ago</span>
+        </div>
+        <p class="comment-text">This hit so hard. We've been measuring success by download count for 3 years. Switching our entire GTM motion now.</p>
+        <div class="comment-likes"><span class="liked">👍 847</span><span>Reply</span></div>
+      </div>
+    </div>
+
+    <div class="comment">
+      <div class="comment-avatar" style="background:#00BA7C">J</div>
+      <div class="comment-body">
+        <div class="comment-header">
+          <span class="comment-name">James Thornton</span>
+          <span class="comment-time">5 days ago</span>
+        </div>
+        <p class="comment-text">The calculator vs. ebook conversion data (15–30% vs. 2–5%) is everything. Sharing this with the whole team. 🔥</p>
+        <div class="comment-likes"><span class="liked">👍 612</span><span>Reply</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="label">Style 25 — YouTube</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

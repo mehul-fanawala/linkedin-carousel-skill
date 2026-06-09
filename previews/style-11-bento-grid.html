@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 11 — Bento Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #E8E6E1;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #F0EEE9;
+    /* THE structural signature: entire slide IS a CSS grid */
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: 72px 1fr 1fr 80px;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  /* === BENTO CELLS === */
+  /* Each cell is a card. No traditional slide components. */
+
+  /* Cell 1: Brand (top-left) */
+  .cell-brand {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    background: #FFFFFF;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+  }
+  .brand-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #A0998E;
+  }
+
+  /* Cell 2: Slide counter (top-right) — accent colour */
+  .cell-counter {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    background: #1A1A1A;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .counter-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* Cell 3: Main heading (mid-left, tall) */
+  .cell-heading {
+    grid-column: 1 / 2;
+    grid-row: 2 / 4;
+    background: #1A1A1A;
+    border-radius: 12px;
+    padding: 44px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .heading-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .main-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.5px;
+    color: #FFFFFF;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .main-heading span {
+    /* Accent highlight — lime green inline */
+    color: #B8F04A;
+  }
+  .heading-cta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.5px;
+  }
+
+  /* Cell 4: Subtitle (top-right, mid) */
+  .cell-subtitle {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    background: #B8F04A;
+    border-radius: 12px;
+    padding: 28px 28px;
+    display: flex;
+    align-items: center;
+  }
+  .subtitle-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #1A1A1A;
+  }
+
+  /* Cell 5: Hook (bottom-right) */
+  .cell-hook {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 28px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hook-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #3C3830;
+  }
+  .hook-text strong {
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  /* Cell 6: Swipe prompt (bottom-left) */
+  .cell-swipe {
+    grid-column: 1 / 2;
+    grid-row: 4 / 5;
+    background: #FFFFFF;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    justify-content: space-between;
+  }
+  .swipe-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #A0998E;
+    letter-spacing: 0.3px;
+  }
+  .swipe-arrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  /* Cell 7: Year tag (bottom-right) */
+  .cell-year {
+    grid-column: 2 / 3;
+    grid-row: 4 / 5;
+    background: #E8E6E1;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .year-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #A0998E;
+    letter-spacing: 2px;
+  }
+
+  /* === LABEL === */
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.30);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Cell 1: Brand -->
+  <div class="cell-brand">
+    <span class="brand-text">Hospitality SaaS GTM</span>
+  </div>
+
+  <!-- Cell 2: Counter -->
+  <div class="cell-counter">
+    <span class="counter-text">01 / 11</span>
+  </div>
+
+  <!-- Cell 3: Main heading — dark card, tall -->
+  <div class="cell-heading">
+    <span class="heading-tag">Lead Generation</span>
+    <h1 class="main-heading">Your Lead Magnets Are Attracting the <span>Wrong</span> Hoteliers</h1>
+    <span class="heading-cta">Hospitality SaaS GTM · 2026</span>
+  </div>
+
+  <!-- Cell 4: Subtitle — lime accent card -->
+  <div class="cell-subtitle">
+    <p class="subtitle-text">And it's costing you more than you think</p>
+  </div>
+
+  <!-- Cell 5: Hook -->
+  <div class="cell-hook">
+    <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+  </div>
+
+  <!-- Cell 6: Swipe prompt -->
+  <div class="cell-swipe">
+    <span class="swipe-label">HOSPITALITY-SAAS-GTM · 2026</span>
+    <span class="swipe-arrow">Swipe to find out why →</span>
+  </div>
+
+  <!-- Cell 7: Year -->
+  <div class="cell-year">
+    <span class="year-text">2026</span>
+  </div>
+
+</div>
+
+<div class="label">Style 11 — Bento Grid</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

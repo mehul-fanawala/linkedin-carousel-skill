@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 12 — Y2K Chrome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #05040C;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* === Y2K DECORATIVE GRID OVERLAY === */
+  /* The perspective grid IS the background texture — cyber aesthetic signature */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 0, 200, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 0, 200, 0.06) 1px, transparent 1px);
+    background-size: 54px 54px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Pink vignette glow from bottom */
+  .glow-bottom {
+    position: absolute;
+    bottom: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(255, 0, 180, 0.18) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Cyan top glow */
+  .glow-top {
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(0, 240, 255, 0.12) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === TOPBAR — minimal, monospace === */
+  .topbar {
+    flex-shrink: 0;
+    padding: 28px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 0, 200, 0.15);
+  }
+  .topbar-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.25);
+  }
+  .topbar-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(0, 240, 255, 0.80);
+  }
+
+  /* === BODY === */
+  .body {
+    flex: 1;
+    padding: 36px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* TOP: big chrome heading */
+  .top-content {}
+  /* Holographic chrome gradient text — THE Y2K signature */
+  .main-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1.0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* Chrome gradient */
+    background: linear-gradient(
+      135deg,
+      #FF00C8 0%,
+      #FF80E8 18%,
+      #00F0FF 38%,
+      #FFFFFF 52%,
+      #00F0FF 64%,
+      #C060FF 80%,
+      #FF00C8 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* Chrome sheen animation-ready (static for now) */
+    filter: drop-shadow(0 0 24px rgba(255, 0, 200, 0.35));
+  }
+  .subtitle-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .subtitle-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 0, 200, 0.5), transparent);
+  }
+  .subtitle-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.50);
+    white-space: nowrap;
+  }
+
+  /* BOTTOM: "sticker" pink hook box */
+  /* Unique: the hook is a hot-pink filled sticker, not a border box */
+  .sticker-hook {
+    background: #FF00C8;
+    border-radius: 8px;
+    padding: 26px 36px;
+    position: relative;
+  }
+  /* Sticker shine */
+  .sticker-hook::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 100%);
+    border-radius: 8px 8px 0 0;
+    pointer-events: none;
+  }
+  .sticker-hook-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .sticker-hook-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: #FFFFFF;
+  }
+  .sticker-hook-text strong {
+    font-weight: 700;
+  }
+  .sticker-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.80);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* === LABEL === */
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-overlay"></div>
+  <div class="glow-bottom"></div>
+  <div class="glow-top"></div>
+
+  <div class="topbar">
+    <span class="topbar-brand">Hospitality SaaS GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <div class="top-content">
+      <!-- Chrome gradient heading — THE structural signature -->
+      <h1 class="main-heading">Wrong<br>Hoteliers</h1>
+      <div class="subtitle-row">
+        <span class="subtitle-text">Your lead magnets are attracting the wrong buyers — and it's costing you</span>
+        <div class="subtitle-line"></div>
+      </div>
+    </div>
+
+    <!-- Hot-pink sticker hook — unique to Y2K style -->
+    <div class="sticker-hook">
+      <div class="sticker-hook-inner">
+        <p class="sticker-hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+        <span class="sticker-cta">SWIPE →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 12 — Y2K Chrome</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

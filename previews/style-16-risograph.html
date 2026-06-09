@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 16 — Risograph Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#E8DFC0; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    /* Aged cream paper base */
+    background:#F5EDD6;
+    display:flex; flex-direction:column;
+    overflow:hidden; position:relative;
+  }
+
+  /* === RISOGRAPH GRAIN TEXTURE — paper + ink === */
+  /* Simulated by layered noise and halftone-like dot pattern */
+  .grain {
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:1; mix-blend-mode:multiply;
+  }
+  /* Dot halftone overlay — very subtle */
+  .halftone {
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(180,120,60,0.07) 1px, transparent 1px);
+    background-size:8px 8px;
+    pointer-events:none; z-index:1; mix-blend-mode:multiply;
+  }
+
+  /* === MISREGISTRATION SIGNATURE ===
+     The second "ink pass" bleeds behind content — everything has an offset ghost
+     This is achieved via box-shadow on the outer container and text-shadow on headings */
+
+  /* === TOPBAR — raw registration bar === */
+  .topbar {
+    flex-shrink:0;
+    height:68px;
+    /* First ink pass: deep blue bg */
+    background:#2D3B8E;
+    /* Misregistration: shadow offset to simulate imperfect second pass */
+    box-shadow:4px 4px 0 rgba(232,57,29,0.45);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 72px;
+    position:relative; z-index:3;
+  }
+  .topbar-brand {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:12px; font-weight:600;
+    letter-spacing:3px; text-transform:uppercase;
+    color:rgba(245,237,214,0.75);
+  }
+  .topbar-count {
+    font-family:'Arvo', serif;
+    font-size:16px; font-weight:700;
+    color:#F5EDD6;
+    /* Misregistration ghost on count */
+    text-shadow:2px 2px 0 rgba(232,57,29,0.60);
+  }
+
+  /* === BODY === */
+  .body {
+    flex:1;
+    padding:44px 72px 44px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative; z-index:2;
+  }
+
+  /* TOP: registration marks + category stamp */
+  .top-meta {
+    display:flex; align-items:center; gap:16px;
+    margin-bottom:24px;
+  }
+  /* Registration cross marks — printer's marks */
+  .reg-mark {
+    width:18px; height:18px; position:relative; flex-shrink:0;
+  }
+  .reg-mark::before {
+    content:'';
+    position:absolute; top:50%; left:0; right:0;
+    height:1px; background:#2D3B8E; transform:translateY(-50%);
+  }
+  .reg-mark::after {
+    content:'';
+    position:absolute; left:50%; top:0; bottom:0;
+    width:1px; background:#2D3B8E; transform:translateX(-50%);
+  }
+  .reg-mark .reg-circle {
+    position:absolute; inset:2px;
+    border:1px solid #2D3B8E; border-radius:50%;
+  }
+  .category-stamp {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase;
+    color:#2D3B8E;
+    border:2px solid #2D3B8E;
+    padding:4px 14px;
+  }
+
+  /* MAIN HEADING — misregistered two-pass text */
+  .main-heading {
+    font-family:'Arvo', serif;
+    font-size:64px; font-weight:700;
+    line-height:1.14; letter-spacing:-0.5px;
+    color:#2D3B8E;
+    /* Misregistration: red ink pass offset behind blue */
+    text-shadow:
+      4px 4px 0 rgba(232,57,29,0.60),
+      -1px -1px 0 rgba(232,57,29,0.15);
+    max-width:900px;
+  }
+
+  /* SUBTITLE — second color "pass" more visible here */
+  .subtitle {
+    margin-top:16px;
+    font-family:'Barlow', sans-serif;
+    font-size:22px; font-weight:300;
+    font-style:italic;
+    color:#2D3B8E;
+    text-shadow:3px 3px 0 rgba(232,57,29,0.35);
+    padding-left:24px;
+    border-left:4px solid #E8391D;
+  }
+
+  /* HOOK — misregistered color block === */
+  /* Unique: hook is a filled blue rectangle with misregistered red shadow (block print style) */
+  .hook-block {
+    background:#2D3B8E;
+    /* Block misregistration: the rectangle's shadow simulates the second ink pass */
+    box-shadow:6px 6px 0 rgba(232,57,29,0.65);
+    padding:28px 36px;
+    position:relative;
+  }
+  /* Grain texture on the ink block */
+  .hook-block::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(245,237,214,0.06) 1px, transparent 1px);
+    background-size:6px 6px;
+    pointer-events:none;
+  }
+  .hook-inner {
+    display:flex; align-items:flex-start; justify-content:space-between; gap:28px;
+    position:relative; z-index:1;
+  }
+  .hook-text {
+    font-family:'Barlow', sans-serif;
+    font-size:21px; line-height:1.60;
+    color:#F5EDD6;
+  }
+  .hook-text strong {
+    font-family:'Arvo', serif;
+    font-weight:700; color:#FFFFFF;
+    /* Subtle misregistration on strong text */
+    text-shadow:2px 2px 0 rgba(232,57,29,0.50);
+  }
+  .hook-cta {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:13px; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(245,237,214,0.80);
+    white-space:nowrap; flex-shrink:0;
+    padding-top:4px;
+  }
+
+  /* FOOTER */
+  .footer {
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:2px solid #2D3B8E;
+    padding-top:16px;
+    /* Misregistration on border */
+    box-shadow:0 2px 0 rgba(232,57,29,0.35);
+  }
+  .footer-l {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:2.5px; text-transform:uppercase;
+    color:#AAAAAA;
+  }
+  .footer-r {
+    font-family:'Arvo', serif;
+    font-size:12px; font-weight:700;
+    color:#2D3B8E;
+    text-shadow:1px 1px 0 rgba(232,57,29,0.40);
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(0,0,0,0.30); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div class="halftone"></div>
+
+  <div class="topbar">
+    <span class="topbar-brand">Hospitality SaaS GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <div>
+      <div class="top-meta">
+        <div class="reg-mark"><div class="reg-circle"></div></div>
+        <span class="category-stamp">Lead Generation · 2026</span>
+        <div class="reg-mark"><div class="reg-circle"></div></div>
+      </div>
+      <h1 class="main-heading">Your Lead Magnets Are Attracting the Wrong Hoteliers</h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <!-- Misregistered block hook — the Risograph signature -->
+    <div class="hook-block">
+      <div class="hook-inner">
+        <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong> There's a big difference.</p>
+        <span class="hook-cta">Swipe →</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-l">Hospitality-SaaS-GTM · 2026</span>
+      <span class="footer-r">Swipe to find out why →</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 16 — Risograph Print</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

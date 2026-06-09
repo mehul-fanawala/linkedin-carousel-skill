@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 7 — Electric Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #06060A;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Topbar */
+  .topbar {
+    flex-shrink: 0;
+    background: #0E0E18;
+    border-bottom: 1px solid #1C1C2E;
+    padding: 22px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-brand {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #40505A;
+  }
+  .topbar-count {
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #EDFF45;
+  }
+
+  /* Body */
+  .body {
+    flex: 1;
+    padding: 56px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative */
+  .electric-glow {
+    position: absolute;
+    top: -160px; right: -160px;
+    width: 560px; height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,0,242,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 52px,
+      rgba(237,255,69,0.016) 52px,
+      rgba(237,255,69,0.016) 53px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bottom-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #0000F2 0%, #EDFF45 50%, transparent 100%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* TOP content */
+  .top-content {
+    position: relative;
+    z-index: 1;
+  }
+  .lime-rule {
+    width: 56px; height: 4px;
+    background: #EDFF45;
+    margin-bottom: 28px;
+  }
+  .main-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: #F5F5F5;
+  }
+  .main-heading span {
+    color: #EDFF45;
+  }
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    color: #8090A0;
+    margin-top: 18px;
+  }
+
+  /* BOTTOM content */
+  .bottom-content {
+    position: relative;
+    z-index: 1;
+  }
+  .hook-box {
+    border-left: 4px solid #0000F2;
+    background: #0E0E18;
+    padding: 26px 34px;
+    margin-bottom: 24px;
+  }
+  .hook-box p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    line-height: 1.65;
+    color: #F5F5F5;
+  }
+  .hook-box strong {
+    color: #EDFF45;
+    font-weight: 600;
+  }
+  .footer-row {
+    border-top: 1px solid #1C1C2E;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    color: #40505A;
+  }
+  .footer-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #EDFF45;
+  }
+
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <span class="topbar-brand">HOSPITALITY-SAAS-GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <div class="electric-glow"></div>
+    <div class="scanlines"></div>
+    <div class="bottom-accent"></div>
+
+    <div class="top-content">
+      <div class="lime-rule"></div>
+      <h1 class="main-heading">Your Hospitality SaaS Lead Magnets Are Attracting the <span>Wrong Hoteliers</span></h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <div class="bottom-content">
+      <div class="hook-box">
+        <p>Most vendors optimise for downloads. The ones <strong>winning pipeline</strong> optimise for <strong>purchase intent</strong>. There's a big difference.</p>
+      </div>
+      <div class="footer-row">
+        <span class="footer-brand">HOSPITALITY-SAAS-GTM · 2026</span>
+        <span class="footer-cta">Swipe to find out why →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 7 — Electric Terminal</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

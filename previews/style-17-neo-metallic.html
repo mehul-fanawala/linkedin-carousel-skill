@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 17 — Neo-Metallic Bronze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cormorant+SC:wght@400;600&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#1A0E08; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#0E0804;
+    display:flex; flex-direction:column;
+    overflow:hidden; position:relative;
+  }
+
+  /* === METALLIC MATERIAL LAYERS === */
+  /* Full-bleed burnished bronze gradient — the structural material */
+  .metal-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(200,149,106,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(90,55,30,0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 10%, rgba(240,217,160,0.20) 0%, transparent 40%),
+      linear-gradient(150deg, #1A1009 0%, #2A1A0C 25%, #3B2A1A 50%, #2A1A0C 75%, #0E0804 100%);
+    pointer-events:none; z-index:0;
+  }
+  /* Specular sheen — directional light source */
+  .metal-sheen {
+    position:absolute;
+    top:-100px; left:-100px;
+    width:700px; height:700px;
+    background:radial-gradient(ellipse at 40% 40%, rgba(240,217,160,0.15) 0%, rgba(200,149,106,0.08) 30%, transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+  /* Fine hairline scratches — simulated with repeating gradient */
+  .scratches {
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      89deg,
+      transparent,
+      transparent 3px,
+      rgba(255,220,140,0.015) 3px,
+      rgba(255,220,140,0.015) 4px
+    );
+    pointer-events:none; z-index:0; mix-blend-mode:screen;
+  }
+
+  /* === STRUCTURAL METALLIC HEADER STRIP ===
+     The heading block is cast into a dedicated metallic surface panel —
+     not a topbar, but a wider engraving plate */
+  .engraving-plate {
+    flex-shrink:0;
+    background:linear-gradient(
+      135deg,
+      #2A1A0C 0%,
+      #4A3020 15%,
+      #8B5E3C 30%,
+      #C9956A 45%,
+      #F0D9A0 55%,
+      #C9956A 65%,
+      #8B5E3C 78%,
+      #3B2A1A 92%,
+      #1A0E08 100%
+    );
+    padding:40px 80px 36px;
+    position:relative; z-index:3;
+    /* Embossed edge: top highlight + bottom shadow */
+    box-shadow:
+      inset 0 2px 0 rgba(240,217,160,0.45),
+      inset 0 -2px 0 rgba(0,0,0,0.70),
+      0 4px 16px rgba(0,0,0,0.60);
+  }
+  .plate-meta {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .plate-brand {
+    font-family:'Cormorant SC', serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:4px; text-transform:uppercase;
+    color:rgba(240,217,160,0.60);
+  }
+  .plate-count {
+    font-family:'Cormorant SC', serif;
+    font-size:13px; font-weight:600;
+    letter-spacing:3px;
+    color:rgba(240,217,160,0.85);
+    /* Engraved highlight/shadow — the emboss simulation */
+    text-shadow:0 1px 0 rgba(255,240,180,0.5), 0 -1px 0 rgba(0,0,0,0.6);
+  }
+  .engraved-rule {
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(240,217,160,0.50), rgba(240,217,160,0.20), transparent);
+    margin-bottom:20px;
+  }
+  .main-heading {
+    font-family:'Cormorant Garamond', serif;
+    font-size:58px; font-weight:700;
+    line-height:1.16;
+    /* Engraved text: light top edge, dark bottom shadow */
+    color:#F0D9A0;
+    text-shadow:
+      0 1px 0 rgba(255,250,200,0.50),
+      0 -1px 0 rgba(0,0,0,0.80),
+      0 2px 8px rgba(0,0,0,0.40);
+  }
+  .main-heading em {
+    font-style:italic;
+    color:#C9956A;
+    text-shadow:
+      0 1px 0 rgba(200,160,100,0.40),
+      0 -1px 0 rgba(0,0,0,0.70),
+      0 2px 6px rgba(0,0,0,0.30);
+  }
+
+  /* === BODY — dark patinated metal surface === */
+  .body {
+    flex:1;
+    padding:40px 80px 44px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    position:relative; z-index:2;
+  }
+
+  /* SUBTITLE — inset into the patina */
+  .subtitle {
+    font-family:'Cormorant Garamond', serif;
+    font-size:24px; font-weight:300;
+    font-style:italic;
+    color:rgba(200,149,106,0.75);
+    padding-left:24px;
+    border-left:1px solid rgba(200,149,106,0.30);
+  }
+
+  /* HOOK — raised relief panel === */
+  /* The hook is a slightly elevated metallic card — cast relief, not a flat box */
+  .relief-hook {
+    background:linear-gradient(
+      145deg,
+      #2A1A0C 0%,
+      #3B2A1A 20%,
+      #4A3520 45%,
+      #3B2A1A 80%,
+      #1A0E08 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(200,149,106,0.30),
+      inset 0 -1px 0 rgba(0,0,0,0.70),
+      inset 2px 0 0 rgba(200,149,106,0.15),
+      inset -2px 0 0 rgba(0,0,0,0.40),
+      0 6px 20px rgba(0,0,0,0.50);
+    padding:30px 40px;
+  }
+  .relief-inner {
+    display:flex; align-items:flex-start; gap:32px; justify-content:space-between;
+  }
+  .relief-text {
+    font-family:'Libre Franklin', sans-serif;
+    font-size:20px; line-height:1.65;
+    color:rgba(200,160,100,0.80);
+  }
+  .relief-text strong {
+    color:rgba(240,217,160,0.95);
+    font-weight:600;
+  }
+  .relief-cta {
+    font-family:'Cormorant SC', serif;
+    font-size:12px; font-weight:600;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(200,149,106,0.75);
+    white-space:nowrap; flex-shrink:0;
+    padding-top:4px;
+  }
+
+  /* FOOTER — incised line === */
+  .footer {
+    border-top:1px solid rgba(200,149,106,0.20);
+    padding-top:16px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-l {
+    font-family:'Cormorant SC', serif;
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:rgba(200,149,106,0.40);
+  }
+  .footer-r {
+    font-family:'Cormorant SC', serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(200,149,106,0.65);
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,200,100,0.30); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="metal-bg"></div>
+  <div class="metal-sheen"></div>
+  <div class="scratches"></div>
+
+  <!-- Engraving plate — the structural metallic header -->
+  <div class="engraving-plate">
+    <div class="plate-meta">
+      <span class="plate-brand">Hospitality SaaS GTM</span>
+      <span class="plate-count">01 / 11</span>
+    </div>
+    <div class="engraved-rule"></div>
+    <h1 class="main-heading">Your Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+  </div>
+
+  <div class="body">
+    <p class="subtitle">And it's costing you more than you think</p>
+
+    <!-- Relief panel hook — the Neo-Metallic signature -->
+    <div class="relief-hook">
+      <div class="relief-inner">
+        <p class="relief-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong> There's a big difference.</p>
+        <span class="relief-cta">Swipe →</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-l">Hospitality-SaaS-GTM · 2026</span>
+      <span class="footer-r">Swipe to Find Out Why</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 17 — Neo-Metallic Bronze</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

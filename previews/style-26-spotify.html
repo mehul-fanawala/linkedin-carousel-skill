@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 26 — Spotify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#000; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#121212; /* Spotify's exact dark bg */
+    display:flex; flex-direction:column;
+  }
+
+  /* ============================================================
+     SPOTIFY STYLE — Playlist / podcast page aesthetic
+     Structural DNA:
+     1. "Album cover" featured card (large, rounded square)
+     2. Playlist metadata (title, creator, track count, total time)
+     3. Numbered track list — each track = one content insight
+     4. One track highlighted "Now Playing" in Spotify green
+     5. Playback bar at the bottom
+     No other style uses this track-list-as-content structure.
+  ============================================================ */
+
+  /* === TOPBAR — Spotify header === */
+  .topbar {
+    flex-shrink:0; height:60px;
+    background:#121212;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 60px;
+  }
+  /* Spotify logo */
+  .sp-logo {
+    display:flex; align-items:center; gap:10px;
+  }
+  .sp-icon {
+    width:32px; height:32px;
+    background:#1DB954;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  /* Three arc lines = Spotify's waveform/radio icon */
+  .sp-icon svg { width:18px; height:18px; }
+  .sp-wordmark {
+    font-family:'Montserrat', sans-serif;
+    font-size:20px; font-weight:700;
+    color:#FFFFFF; letter-spacing:-0.3px;
+  }
+  .topbar-right {
+    display:flex; align-items:center; gap:16px;
+  }
+  .topbar-brand {
+    font-family:'Inter', sans-serif;
+    font-size:13px; font-weight:400;
+    color:#B3B3B3;
+  }
+  .topbar-count {
+    font-family:'Montserrat', sans-serif;
+    font-size:13px; font-weight:600;
+    color:#1DB954;
+    background:rgba(29,185,84,0.12);
+    border-radius:20px;
+    padding:5px 16px;
+  }
+
+  /* === BODY: split layout ===
+     Left: Album cover (large square) + playlist meta
+     Right: Track list
+  */
+  .body {
+    flex:1;
+    display:flex; flex-direction:column;
+    padding:20px 60px 0;
+    gap:0;
+    overflow:hidden;
+  }
+
+  /* TOP SECTION: Album cover + playlist info side by side */
+  .top-section {
+    display:flex; gap:32px; align-items:flex-end;
+    flex-shrink:0; margin-bottom:24px;
+  }
+
+  /* ALBUM COVER — THE structural signature */
+  /* Content is presented as a "podcast/album" with a cover art card */
+  .album-cover {
+    width:220px; height:220px;
+    border-radius:8px;
+    flex-shrink:0;
+    background:
+      linear-gradient(135deg, #1DB954 0%, #0D6B31 40%, #042B14 100%);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 16px 48px rgba(0,0,0,0.60);
+  }
+  /* Album cover abstract pattern */
+  .album-cover::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(29,185,84,0.60) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(0,80,30,0.80) 0%, transparent 50%);
+  }
+  .album-cover-inner {
+    position:relative; z-index:1;
+    text-align:center;
+    padding:16px;
+  }
+  .album-icon {
+    font-size:52px; display:block; margin-bottom:8px;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,0.40));
+  }
+  .album-label {
+    font-family:'Montserrat', sans-serif;
+    font-size:12px; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(255,255,255,0.80);
+  }
+
+  /* Playlist metadata */
+  .playlist-meta {
+    flex:1;
+  }
+  .playlist-type {
+    font-family:'Montserrat', sans-serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:2.5px; text-transform:uppercase;
+    color:#FFFFFF;
+    margin-bottom:12px;
+  }
+  .playlist-title {
+    font-family:'Montserrat', sans-serif;
+    font-size:44px; font-weight:900;
+    line-height:1.08; letter-spacing:-1px;
+    color:#FFFFFF;
+    margin-bottom:14px;
+  }
+  .playlist-title span { color:#1DB954; }
+  .playlist-desc {
+    font-family:'Inter', sans-serif;
+    font-size:15px; font-weight:400;
+    color:#B3B3B3; line-height:1.5;
+    margin-bottom:14px;
+  }
+  .playlist-stats {
+    display:flex; align-items:center; gap:6px;
+    font-family:'Inter', sans-serif;
+    font-size:14px; font-weight:400;
+    color:#B3B3B3;
+  }
+  .playlist-creator {
+    font-weight:600; color:#FFFFFF;
+  }
+  .stats-dot { color:#B3B3B3; }
+
+  /* PLAY BUTTON ROW */
+  .play-row {
+    display:flex; align-items:center; gap:20px;
+    margin-bottom:16px;
+    flex-shrink:0;
+  }
+  .play-btn {
+    width:56px; height:56px; border-radius:50%;
+    background:#1DB954;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 8px 24px rgba(29,185,84,0.35);
+  }
+  .play-btn::after {
+    content:'';
+    width:0; height:0;
+    border-top:11px solid transparent;
+    border-bottom:11px solid transparent;
+    border-left:20px solid #FFFFFF;
+    margin-left:4px;
+  }
+  .shuffle-btn {
+    font-family:'Inter', sans-serif;
+    font-size:14px; font-weight:600;
+    color:#B3B3B3; letter-spacing:0.5px;
+  }
+
+  /* TRACK LIST HEADER */
+  .tracklist-header {
+    display:grid;
+    grid-template-columns:40px 1fr 160px 80px;
+    padding:0 16px 8px;
+    border-bottom:1px solid #282828;
+    margin-bottom:4px;
+    flex-shrink:0;
+  }
+  .th-num, .th-title, .th-album, .th-dur {
+    font-family:'Inter', sans-serif;
+    font-size:12px; font-weight:400;
+    color:#B3B3B3; letter-spacing:1.5px; text-transform:uppercase;
+  }
+  .th-num { text-align:center; }
+  .th-dur { text-align:right; }
+
+  /* TRACK ROWS — content as tracks */
+  .tracklist {
+    flex:1; display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .track {
+    display:grid;
+    grid-template-columns:40px 1fr 160px 80px;
+    align-items:center;
+    padding:10px 16px;
+    border-radius:4px;
+  }
+  .track:hover { background:#282828; } /* visual hint only */
+  /* NOW PLAYING track — green highlight */
+  .track.now-playing {
+    background:#1A1A1A;
+  }
+  .track-num {
+    font-family:'Inter', sans-serif;
+    font-size:16px; font-weight:400;
+    color:#B3B3B3; text-align:center;
+  }
+  .track.now-playing .track-num {
+    /* Replace number with green equaliser bars */
+    color:#1DB954;
+    font-size:12px; font-weight:700;
+  }
+  .track-info { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .track-title {
+    font-family:'Inter', sans-serif;
+    font-size:16px; font-weight:500;
+    color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .track.now-playing .track-title { color:#1DB954; }
+  .track-artist {
+    font-family:'Inter', sans-serif;
+    font-size:14px; font-weight:400;
+    color:#B3B3B3;
+  }
+  .track-album {
+    font-family:'Inter', sans-serif;
+    font-size:14px; color:#B3B3B3;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .track-dur {
+    font-family:'Inter', sans-serif;
+    font-size:14px; font-weight:400;
+    color:#B3B3B3; text-align:right;
+  }
+
+  /* === PLAYBACK BAR — bottom === */
+  .playback-bar {
+    flex-shrink:0; height:90px;
+    background:#181818;
+    border-top:1px solid #282828;
+    padding:0 60px;
+    display:flex; align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .now-playing-info {
+    display:flex; align-items:center; gap:14px;
+    width:280px; flex-shrink:0;
+  }
+  .np-thumb {
+    width:56px; height:56px;
+    border-radius:4px;
+    background:linear-gradient(135deg, #1DB954, #042B14);
+    flex-shrink:0;
+  }
+  .np-text { min-width:0; }
+  .np-title {
+    font-family:'Inter', sans-serif;
+    font-size:14px; font-weight:500;
+    color:#FFFFFF; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis;
+  }
+  .np-artist {
+    font-family:'Inter', sans-serif;
+    font-size:12px; color:#B3B3B3; margin-top:2px;
+  }
+  /* Play controls (decorative) */
+  .controls {
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .ctrl-row {
+    display:flex; align-items:center; gap:24px;
+  }
+  .ctrl-btn {
+    font-family:'Inter', sans-serif;
+    font-size:13px; font-weight:600;
+    color:#B3B3B3;
+  }
+  .ctrl-play {
+    width:36px; height:36px; border-radius:50%;
+    background:#FFFFFF;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ctrl-play::after {
+    content:'';
+    width:0; height:0;
+    border-top:7px solid transparent;
+    border-bottom:7px solid transparent;
+    border-left:12px solid #000000;
+    margin-left:2px;
+  }
+  .progress-track {
+    width:100%; display:flex; align-items:center; gap:10px;
+  }
+  .prog-time {
+    font-family:'Inter', sans-serif;
+    font-size:11px; color:#B3B3B3; white-space:nowrap;
+  }
+  .prog-bar {
+    flex:1; height:4px; background:#535353; border-radius:2px; position:relative;
+  }
+  .prog-fill {
+    height:100%; width:22%; background:#1DB954; border-radius:2px;
+    position:relative;
+  }
+  .prog-fill::after {
+    content:'';
+    position:absolute; right:-6px; top:50%;
+    transform:translateY(-50%);
+    width:12px; height:12px; border-radius:50%;
+    background:#FFFFFF;
+  }
+  /* Volume (right side) */
+  .volume-area {
+    width:180px; flex-shrink:0;
+    display:flex; align-items:center; gap:10px;
+    justify-content:flex-end;
+  }
+  .vol-icon { font-size:16px; color:#B3B3B3; }
+  .vol-bar {
+    width:80px; height:4px; background:#535353; border-radius:2px;
+  }
+  .vol-fill {
+    height:100%; width:70%; background:#B3B3B3; border-radius:2px;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.25); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Spotify topbar -->
+  <div class="topbar">
+    <div class="sp-logo">
+      <div class="sp-icon">
+        <svg viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 01-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 11-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 01.207.857zm1.223-2.722a.78.78 0 01-1.072.257C14.228 12.2 10.948 11.82 7.84 12.72a.78.78 0 11-.453-1.49c3.508-.977 7.066-.476 9.765 1.2a.78.78 0 01.257 1.072zm.105-2.835C15.265 9.15 11.335 9.012 8.293 9.9a.937.937 0 11-.543-1.791c3.484-1.057 7.88-.852 10.975 1.218a.938.938 0 01-1.811.54z"/>
+        </svg>
+      </div>
+      <span class="sp-wordmark">Spotify</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-brand">Hospitality SaaS GTM</span>
+      <span class="topbar-count">01 / 11</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Top section: album cover + playlist meta -->
+    <div class="top-section">
+      <!-- Album cover — THE structural anchor -->
+      <div class="album-cover">
+        <div class="album-cover-inner">
+          <span class="album-icon">🏨</span>
+          <span class="album-label">GTM Series</span>
+        </div>
+      </div>
+
+      <!-- Playlist metadata -->
+      <div class="playlist-meta">
+        <p class="playlist-type">Podcast Series</p>
+        <h1 class="playlist-title">Wrong<br><span>Hoteliers</span></h1>
+        <p class="playlist-desc">Your lead magnets are attracting the wrong buyers — and it's costing you more than you think.</p>
+        <div class="playlist-stats">
+          <span class="playlist-creator">Mehul Shah</span>
+          <span class="stats-dot">·</span>
+          <span>11 episodes</span>
+          <span class="stats-dot">·</span>
+          <span>2 hr 7 min</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Play row -->
+    <div class="play-row">
+      <div class="play-btn"></div>
+      <span class="shuffle-btn">SHUFFLE PLAY</span>
+    </div>
+
+    <!-- Track list header -->
+    <div class="tracklist-header">
+      <span class="th-num">#</span>
+      <span class="th-title">Title</span>
+      <span class="th-album">Topic</span>
+      <span class="th-dur">Length</span>
+    </div>
+
+    <!-- Track list — each track = one carousel insight -->
+    <div class="tracklist">
+      <div class="track now-playing">
+        <span class="track-num">▶</span>
+        <div class="track-info">
+          <span class="track-title">The Download-vs-Intent Problem</span>
+          <span class="track-artist">Mehul Shah</span>
+        </div>
+        <span class="track-album">Lead Generation</span>
+        <span class="track-dur" style="color:#1DB954">11:47</span>
+      </div>
+      <div class="track">
+        <span class="track-num">2</span>
+        <div class="track-info">
+          <span class="track-title">The 4-Question Framework</span>
+          <span class="track-artist">Mehul Shah</span>
+        </div>
+        <span class="track-album">Framework</span>
+        <span class="track-dur">9:22</span>
+      </div>
+      <div class="track">
+        <span class="track-num">3</span>
+        <div class="track-info">
+          <span class="track-title">Best Magnets for PMS Vendors</span>
+          <span class="track-artist">Mehul Shah</span>
+        </div>
+        <span class="track-album">PMS</span>
+        <span class="track-dur">12:05</span>
+      </div>
+      <div class="track">
+        <span class="track-num">4</span>
+        <div class="track-info">
+          <span class="track-title">OTA Commission Leak Calculator</span>
+          <span class="track-artist">Mehul Shah</span>
+        </div>
+        <span class="track-album">Channel Manager</span>
+        <span class="track-dur">8:44</span>
+      </div>
+      <div class="track">
+        <span class="track-num">5</span>
+        <div class="track-info">
+          <span class="track-title">Direct Booking Revenue Formula</span>
+          <span class="track-artist">Mehul Shah</span>
+        </div>
+        <span class="track-album">Booking Engine</span>
+        <span class="track-dur">10:31</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Playback bar — bottom signature element -->
+  <div class="playback-bar">
+    <div class="now-playing-info">
+      <div class="np-thumb"></div>
+      <div class="np-text">
+        <p class="np-title">The Download-vs-Intent Problem</p>
+        <p class="np-artist">Mehul Shah · Hospitality SaaS GTM</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="ctrl-row">
+        <span class="ctrl-btn">⇄</span>
+        <span class="ctrl-btn">⏮</span>
+        <div class="ctrl-play"></div>
+        <span class="ctrl-btn">⏭</span>
+        <span class="ctrl-btn">↻</span>
+      </div>
+      <div class="progress-track">
+        <span class="prog-time">2:38</span>
+        <div class="prog-bar"><div class="prog-fill"></div></div>
+        <span class="prog-time">11:47</span>
+      </div>
+    </div>
+    <div class="volume-area">
+      <span class="vol-icon">🔊</span>
+      <div class="vol-bar"><div class="vol-fill"></div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="label">Style 26 — Spotify</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

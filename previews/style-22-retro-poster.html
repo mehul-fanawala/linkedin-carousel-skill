@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 22 — Retro Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=DM+Serif+Display:ital@0;1&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#2A160A; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#F0E8D0; /* aged paper/cream */
+    position:relative; overflow:hidden;
+  }
+
+  /* ============================================================
+     RETRO POSTER — WPA / 1950s Commercial Art
+     Key structural move: a large diagonal colour plane cuts
+     across the canvas. Content lives in two distinct zones:
+     the warm cream zone (above diagonal) and the deep teal zone
+     (below diagonal). Typography is bold, declarative, printed.
+  ============================================================ */
+
+  /* === SCREEN PRINT TEXTURE — halftone grain + paper tone === */
+  .paper-grain {
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.70' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:1; mix-blend-mode:multiply;
+  }
+  /* Halftone dot screen — the vintage print signature */
+  .halftone {
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(40,10,0,0.06) 1.5px, transparent 1.5px);
+    background-size:12px 12px;
+    pointer-events:none; z-index:1; mix-blend-mode:multiply;
+  }
+
+  /* === THE DIAGONAL COLOUR PLANE — structural signature ===
+     A large CSS clip-path polygon creates the diagonal split.
+     Below: deep teal (#1B4A4A). Above: cream.
+     The diagonal IS the primary compositional element. */
+  .teal-plane {
+    position:absolute;
+    inset:0;
+    /* Diagonal cut from lower-left to upper-right: left 40% / right 80% y-position */
+    clip-path:polygon(0 65%, 100% 42%, 100% 100%, 0 100%);
+    background:#1B4A4A;
+    z-index:0;
+  }
+  /* Red accent stripe along the diagonal edge */
+  .red-stripe {
+    position:absolute; inset:0;
+    clip-path:polygon(0 62%, 100% 39%, 100% 43%, 0 66%);
+    background:#C4341A;
+    z-index:0;
+  }
+
+  /* === TOPBAR — letterpress style === */
+  .topbar {
+    position:relative; z-index:10;
+    height:76px;
+    border-bottom:3px solid #1A1A1A;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 80px;
+    background:#F0E8D0;
+  }
+  .tb-brand {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:13px; font-weight:700;
+    letter-spacing:4px; text-transform:uppercase;
+    color:#1A1A1A;
+  }
+  /* Vintage number box */
+  .tb-count-box {
+    background:#C4341A;
+    padding:8px 20px;
+    border:2px solid #1A1A1A;
+  }
+  .tb-count {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:16px; font-weight:900;
+    letter-spacing:2px;
+    color:#F0E8D0;
+  }
+
+  /* === CONTENT === */
+  .content {
+    position:absolute;
+    top:76px; left:0; right:0; bottom:0;
+    z-index:2;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    padding:44px 80px 48px;
+  }
+
+  /* TOP: year badge + main heading (cream zone) */
+  .top-block {}
+  .year-badge {
+    display:inline-flex; align-items:center; gap:12px;
+    margin-bottom:20px;
+  }
+  .badge-line { width:36px; height:2px; background:#C4341A; flex-shrink:0; }
+  .badge-text {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:12px; font-weight:700;
+    letter-spacing:4px; text-transform:uppercase;
+    color:#1A1A1A;
+  }
+  /* Main heading — the declarative poster headline */
+  .main-heading {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:84px; font-weight:900;
+    line-height:1.0; letter-spacing:-0.5px;
+    text-transform:uppercase;
+    color:#1A1A1A;
+    max-width:920px;
+  }
+  .main-heading span { color:#C4341A; }
+  /* Subline in DM Serif Display italic — the contrast */
+  .subline {
+    font-family:'DM Serif Display', serif;
+    font-size:26px; font-style:italic;
+    color:#2A2A2A;
+    margin-top:12px;
+    padding-left:4px;
+  }
+
+  /* BOTTOM: hook lives in the teal zone */
+  .bottom-block {}
+  .hook-rule {
+    width:60px; height:2px; background:#F0E8D0;
+    margin-bottom:18px;
+  }
+  .hook-text {
+    font-family:'Barlow', sans-serif;
+    font-size:22px; font-weight:400;
+    line-height:1.60;
+    color:#F0E8D0;
+    max-width:800px;
+  }
+  .hook-text strong {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:24px; font-weight:800;
+    letter-spacing:0.5px;
+    color:#F0E8D0;
+  }
+  .hook-cta-row {
+    display:flex; align-items:center;
+    justify-content:space-between;
+    margin-top:20px;
+    border-top:1.5px solid rgba(240,232,208,0.25);
+    padding-top:16px;
+  }
+  .hook-meta {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:3px; text-transform:uppercase;
+    color:rgba(240,232,208,0.45);
+  }
+  .hook-cta {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:13px; font-weight:800;
+    letter-spacing:3px; text-transform:uppercase;
+    color:#F0E8D0;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.25); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Structural diagonal colour plane — THE signature element -->
+  <div class="teal-plane"></div>
+  <div class="red-stripe"></div>
+  <div class="paper-grain"></div>
+  <div class="halftone"></div>
+
+  <div class="topbar">
+    <span class="tb-brand">Hospitality SaaS GTM</span>
+    <div class="tb-count-box"><span class="tb-count">01 / 11</span></div>
+  </div>
+
+  <div class="content">
+    <!-- Cream zone: heading -->
+    <div class="top-block">
+      <div class="year-badge">
+        <div class="badge-line"></div>
+        <span class="badge-text">Lead Generation · 2026</span>
+      </div>
+      <h1 class="main-heading">Your Lead Magnets<br>Are Attracting the<br><span>Wrong</span> Hoteliers</h1>
+      <p class="subline">And it's costing you more than you think</p>
+    </div>
+
+    <!-- Teal zone: hook — the poster's call to action -->
+    <div class="bottom-block">
+      <div class="hook-rule"></div>
+      <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+      <div class="hook-cta-row">
+        <span class="hook-meta">Hospitality-SaaS-GTM · 2026</span>
+        <span class="hook-cta">Swipe to find out why →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 22 — Retro Poster</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

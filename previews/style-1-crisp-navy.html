@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 1 — Crisp Navy & White</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #4A5E74;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP PANEL — Navy 42% */
+  .top-panel {
+    height: 454px;
+    flex-shrink: 0;
+    background: #1C3557;
+    position: relative;
+    overflow: hidden;
+    padding: 48px 80px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-meta span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .top-rule {
+    width: 52px; height: 3px;
+    background: #E0A820;
+    margin-top: 28px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+  .top-heading {
+    font-family: 'Lora', serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+  }
+  .top-heading em {
+    color: #E0A820;
+    font-style: normal;
+  }
+  .concentric-rings {
+    position: absolute;
+    bottom: -80px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    box-shadow:
+      0 0 0 48px rgba(255,255,255,0.04),
+      0 0 0 96px rgba(255,255,255,0.025);
+    pointer-events: none;
+  }
+
+  /* BOTTOM PANEL — White 58% */
+  .bottom-panel {
+    flex: 1;
+    padding: 44px 80px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+  }
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #627088;
+  }
+  .hook-box {
+    border-left: 5px solid #1C3557;
+    background: #F4F6FA;
+    padding: 24px 32px;
+  }
+  .hook-box p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    line-height: 1.65;
+    color: #333;
+  }
+  .hook-box strong {
+    color: #1C3557;
+    font-weight: 600;
+  }
+  .footer-row {
+    border-top: 1px solid #D8E0EC;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #A0B0C4;
+  }
+  .footer-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C3557;
+  }
+
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- TOP PANEL -->
+  <div class="top-panel">
+    <div class="top-meta">
+      <span>Hospitality SaaS GTM</span>
+      <span>2026 Strategy</span>
+    </div>
+    <div class="top-rule"></div>
+    <h1 class="top-heading">Your Hospitality SaaS Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+    <div class="concentric-rings"></div>
+  </div>
+
+  <!-- BOTTOM PANEL -->
+  <div class="bottom-panel">
+    <p class="subtitle">And it's costing you more than you think</p>
+    <div class="hook-box">
+      <p>Most vendors optimise for <strong>downloads</strong>. The ones winning pipeline optimise for <strong>purchase intent</strong>. There's a big difference.</p>
+    </div>
+    <div class="footer-row">
+      <span class="footer-brand">Hospitality SaaS GTM</span>
+      <span class="footer-cta">Swipe to find out why →</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 1 — Crisp Navy &amp; White</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

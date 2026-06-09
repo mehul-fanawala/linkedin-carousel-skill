@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 3 — Sage & Ivory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #3A5C46;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #F8FAF6;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Topbar */
+  .topbar {
+    flex-shrink: 0;
+    background: #F8FAF6;
+    border-bottom: 1.5px solid #CCD9C5;
+    padding: 22px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #98B0A0;
+  }
+  .topbar-count {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3A6B52;
+  }
+
+  /* Body */
+  .body {
+    flex: 1;
+    padding: 52px 80px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative elements */
+  .radial-glow {
+    position: absolute;
+    top: -140px; right: -140px;
+    width: 560px; height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,107,82,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .concentric-rings {
+    position: absolute;
+    bottom: -80px; right: -50px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(58,107,82,0.15);
+    box-shadow:
+      0 0 0 40px rgba(58,107,82,0.05),
+      0 0 0 80px rgba(58,107,82,0.025);
+    pointer-events: none;
+  }
+
+  /* TOP — category pill */
+  .top-section {
+    position: relative;
+    z-index: 1;
+  }
+  .category-pill {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #3A6B52;
+    border: 1.5px solid #3A6B52;
+    border-radius: 40px;
+    padding: 6px 22px;
+    letter-spacing: 0.5px;
+  }
+
+  /* MIDDLE */
+  .middle-section {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 0;
+  }
+  .sage-rule {
+    width: 44px; height: 3px;
+    background: #3A6B52;
+    margin-bottom: 20px;
+  }
+  .main-heading {
+    font-family: 'Fraunces', serif;
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: #1A2A20;
+  }
+  .main-heading em {
+    color: #3A6B52;
+    font-style: normal;
+  }
+  .subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    color: #5A7060;
+    margin-top: 14px;
+  }
+
+  /* BOTTOM */
+  .bottom-section {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid #CCD9C5;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .hook-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #1A2A20;
+    max-width: 640px;
+  }
+  .hook-text strong {
+    color: #3A6B52;
+    font-weight: 600;
+  }
+  .swipe-cta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3A6B52;
+    flex-shrink: 0;
+    margin-left: 24px;
+    padding-top: 3px;
+    white-space: nowrap;
+  }
+
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <span class="topbar-brand">Hospitality SaaS GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <div class="radial-glow"></div>
+    <div class="concentric-rings"></div>
+
+    <div class="top-section">
+      <span class="category-pill">2026 · Strategy</span>
+    </div>
+
+    <div class="middle-section">
+      <div class="sage-rule"></div>
+      <h1 class="main-heading">Your Hospitality SaaS Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <div class="bottom-section">
+      <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+      <span class="swipe-cta">Swipe →</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 3 — Sage &amp; Ivory</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

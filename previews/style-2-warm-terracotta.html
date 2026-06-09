@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 2 — Warm Terracotta & Cream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #7A5040;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #FAF5EE;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 6px terra stripe at very top */
+  .top-stripe {
+    height: 6px;
+    background: #B8401E;
+    flex-shrink: 0;
+  }
+
+  /* Main body — one continuous cream canvas */
+  .main-body {
+    flex: 1;
+    padding: 44px 80px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative circles */
+  .deco-large {
+    position: absolute;
+    top: 40px; right: -20px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(184,64,30,0.07);
+    pointer-events: none;
+  }
+  .deco-small {
+    position: absolute;
+    top: 120px; right: 60px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(184,64,30,0.05);
+    pointer-events: none;
+  }
+
+  /* TOP section */
+  .top-section {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: #B8A898;
+  }
+  .slide-count {
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #B8401E;
+  }
+
+  /* MIDDLE section */
+  .middle-section {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 32px;
+  }
+  .terra-rule {
+    width: 48px; height: 3px;
+    background: #B8401E;
+    margin-bottom: 20px;
+  }
+  .main-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 600;
+    line-height: 1.12;
+    color: #1C130E;
+  }
+  .main-heading em {
+    color: #B8401E;
+    font-style: italic;
+  }
+  .subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-size: 21px;
+    color: #7A6050;
+    margin-top: 16px;
+  }
+
+  /* BOTTOM section */
+  .bottom-section {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid #DDD0BF;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hook-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #7A6050;
+    line-height: 1.5;
+  }
+  .swipe-cta {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #B8401E;
+    flex-shrink: 0;
+    margin-left: 24px;
+    white-space: nowrap;
+  }
+
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top-stripe"></div>
+  <div class="main-body">
+    <div class="deco-large"></div>
+    <div class="deco-small"></div>
+
+    <div class="top-section">
+      <span class="brand-label">Hospitality SaaS GTM</span>
+      <span class="slide-count">01 / 11</span>
+    </div>
+
+    <div class="middle-section">
+      <div class="terra-rule"></div>
+      <h1 class="main-heading">Your Hospitality SaaS Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <div class="bottom-section">
+      <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for purchase intent.</p>
+      <span class="swipe-cta">Swipe →</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 2 — Warm Terracotta &amp; Cream</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

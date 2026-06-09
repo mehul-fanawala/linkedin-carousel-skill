@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 28 — Newspaper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#FAF6E8;
+    display:flex; flex-direction:column;
+    font-family:'EB Garamond', Georgia, serif;
+    color:#1A1A1A;
+    position:relative;
+  }
+
+  /* ============================================================
+     NEWSPAPER BROADSHEET — Editorial print layout
+     Structural DNA:
+     1. Masthead (publication name + date + edition)
+     2. Horizontal rules (thick + thin)
+     3. Full-width headline (Playfair Display 900)
+     4. Deck (italic subheadline) + byline
+     5. CSS multi-column body (column-count:2, column-rule)
+     6. Drop-cap first letter
+     7. Pull-quote spanning column gutter
+     No other style uses CSS multi-column + drop-cap + column rules.
+  ============================================================ */
+
+  /* Paper grain texture */
+  #stage::before {
+    content:'';
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size:300px 300px;
+  }
+
+  .page-wrap {
+    position:relative; z-index:1;
+    width:100%; height:100%;
+    display:flex; flex-direction:column;
+    padding:0 64px;
+    overflow:hidden;
+  }
+
+  /* === MASTHEAD === */
+  .masthead {
+    border-top:5px solid #1A1A1A;
+    border-bottom:2px solid #1A1A1A;
+    padding:12px 0 8px;
+    display:flex; align-items:flex-end; justify-content:space-between;
+    flex-shrink:0;
+  }
+  .pub-name {
+    font-family:'Playfair Display', Georgia, serif;
+    font-size:38px; font-weight:900; font-style:italic;
+    color:#1A1A1A; line-height:1; letter-spacing:-0.5px;
+  }
+  .masthead-right {
+    text-align:right;
+    font-family:'EB Garamond', serif;
+    font-size:12px; color:#555; line-height:1.7;
+  }
+  .edition-label {
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:#888; display:block; margin-bottom:2px;
+  }
+  .rule-med { height:1px; background:#888; flex-shrink:0; margin:6px 0; }
+  .rule-thick { height:3px; background:#1A1A1A; flex-shrink:0; margin:4px 0 8px; }
+
+  /* Dateline strip */
+  .dateline {
+    display:flex; align-items:center; justify-content:space-between;
+    font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+    color:#777; padding:4px 0; flex-shrink:0;
+    border-bottom:1px solid #BBB;
+  }
+
+  /* === HEADLINE === */
+  .headline-block { flex-shrink:0; padding:12px 0 0; }
+  .headline {
+    font-family:'Playfair Display', Georgia, serif;
+    font-size:58px; font-weight:900;
+    line-height:1.03; letter-spacing:-1.5px; color:#1A1A1A;
+  }
+  .headline em { font-style:italic; }
+  .deck {
+    font-family:'Playfair Display', serif;
+    font-size:19px; font-weight:400; font-style:italic;
+    color:#444; line-height:1.45; margin-top:8px;
+    border-top:1px solid #1A1A1A; padding-top:7px;
+  }
+  .byline {
+    font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#666;
+    margin-top:5px; display:flex; align-items:center; gap:14px;
+  }
+  .byline-sep { color:#CCC; }
+  .thin-rule { height:1px; background:#1A1A1A; margin:8px 0 0; flex-shrink:0; }
+
+  /* === ARTICLE BODY — two columns === */
+  .article-body {
+    flex:1; overflow:hidden; margin-top:12px;
+    column-count:2;
+    column-gap:44px;
+    column-rule:1px solid #BBB;
+    font-size:16px; line-height:1.78; color:#1A1A1A;
+  }
+  /* Drop-cap — structural signature element */
+  .drop-cap::first-letter {
+    font-family:'Playfair Display', serif;
+    font-size:80px; font-weight:900;
+    float:left; line-height:0.72;
+    margin-right:7px; margin-top:10px;
+    color:#1A1A1A;
+  }
+  .article-body p { margin-bottom:10px; }
+  .article-body strong { font-weight:600; }
+
+  /* Pull-quote spanning both columns */
+  .pull-quote {
+    column-span:all;
+    border-top:3px solid #1A1A1A; border-bottom:1px solid #1A1A1A;
+    padding:12px 0 10px; margin:10px 0 12px;
+    font-family:'Playfair Display', serif;
+    font-size:24px; font-style:italic; font-weight:600;
+    color:#1A1A1A; line-height:1.3; text-align:center;
+  }
+  .pull-quote em { font-style:normal; font-weight:900; }
+
+  /* === FOOTER === */
+  .footer {
+    flex-shrink:0; border-top:2px solid #1A1A1A;
+    padding:7px 0;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-left { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#888; }
+  .footer-cta {
+    font-family:'Playfair Display', serif;
+    font-size:14px; font-style:italic; font-weight:600; color:#1A1A1A;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.25); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="page-wrap">
+
+    <!-- Masthead -->
+    <div class="masthead">
+      <div class="pub-name">The Hospitality SaaS Review</div>
+      <div class="masthead-right">
+        <span class="edition-label">GTM Intelligence · Issue 11</span>
+        <span>Monday, 9 June 2026 · Est. 2021</span>
+        <span>42,800 subscribers · Mehul Shah, Editor</span>
+      </div>
+    </div>
+    <div class="rule-med"></div>
+
+    <!-- Dateline -->
+    <div class="dateline">
+      <span>GTM Strategy</span>
+      <span>Lead Generation</span>
+      <span>Hospitality SaaS</span>
+      <span>Slide 01 / 11</span>
+    </div>
+
+    <!-- Headline block -->
+    <div class="headline-block">
+      <h1 class="headline">Your Lead Magnets Are<br><em>Attracting the Wrong Hoteliers</em></h1>
+      <p class="deck">Most hospitality SaaS vendors optimise for downloads. The vendors winning pipeline optimise for purchase intent. There is a meaningful difference — and it shows up in your demo conversion rate.</p>
+      <div class="byline">
+        <span>By <strong>Mehul Shah</strong></span>
+        <span class="byline-sep">·</span>
+        <span>GTM Strategist · 33,000+ Hotel Implementations</span>
+        <span class="byline-sep">·</span>
+        <span>8 min read</span>
+      </div>
+    </div>
+    <div class="thin-rule"></div>
+
+    <!-- Article body — two columns -->
+    <div class="article-body">
+      <p class="drop-cap">The eBook has become the default lead magnet across hospitality SaaS. It costs little to produce, is simple to gate, and generates large download numbers that look impressive in a quarterly marketing report. The problem is that it does almost nothing for your pipeline.</p>
+      <p>Hoteliers who download a guide titled <strong>"What is a Channel Manager?"</strong> are months away from a purchase decision. They are in education mode, not evaluation mode. You have captured their attention at exactly the wrong point in their journey.</p>
+
+      <div class="pull-quote">Calculators convert at <em>15–30%.</em><br>eBooks convert at 2–5%.<br>That gap is your pipeline problem.</div>
+
+      <p>The vendors winning pipeline understand that hoteliers evaluate technology through three lenses: <strong>labour cost reduction</strong>, <strong>RevPAR improvement</strong>, and <strong>payback period</strong>. A lead magnet that quantifies impact across at least one of these is not a marketing asset — it is the first move of your sales conversation.</p>
+      <p>An OTA Commission Calculator that shows a property owner exactly how much they pay Booking.com each month has already completed the first 70% of your sales pitch. Your team's job is to close, not to start over.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span class="footer-left">Continued: The 4-Question Framework · Slide 02</span>
+      <span class="footer-cta">Swipe to read the full analysis →</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="label">Style 28 — Newspaper Broadsheet</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

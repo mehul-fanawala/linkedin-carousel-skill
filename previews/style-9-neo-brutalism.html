@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 9 — Neo-Brutalism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#FFFFFF;
+    display:flex; flex-direction:column;
+  }
+
+  /* === TOPBAR — INVERTED: solid black, yellow count === */
+  .topbar {
+    flex-shrink:0; height:72px;
+    background:#000000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 80px;
+    border-bottom:3px solid #000;
+  }
+  .topbar-brand { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+  .topbar-count { font-family:'Space Mono',monospace; font-size:15px; font-weight:700; color:#FFE500; }
+
+  /* === BODY === */
+  .body {
+    flex:1; padding:44px 80px 48px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    background:#FFFFFF;
+  }
+
+  /* === HEADING BLOCK — yellow bg + sticker shadow === */
+  .heading-block {
+    border:3px solid #000000;
+    box-shadow:7px 7px 0 #000000; /* THE brutalist stamp shadow */
+    background:#FFE500;
+    padding:32px 40px;
+  }
+  .main-heading {
+    font-family:'Unbounded',sans-serif;
+    font-size:60px; font-weight:900;
+    line-height:1.12; letter-spacing:-1px;
+    color:#000000;
+    text-transform:uppercase;
+  }
+
+  /* === SUBTITLE — raw, no box === */
+  .subtitle {
+    font-family:'Space Mono',monospace;
+    font-size:20px; line-height:1.6;
+    color:#000000;
+    border-left:6px solid #000;
+    padding-left:20px;
+    margin-top:4px;
+  }
+
+  /* === HOOK BOX — white bg + sticker shadow === */
+  .hook-box {
+    border:3px solid #000000;
+    box-shadow:5px 5px 0 #000000;
+    background:#F5F5F5;
+    padding:24px 32px;
+  }
+  .hook-box p {
+    font-family:'Space Mono',monospace;
+    font-size:19px; line-height:1.65;
+    color:#000000;
+  }
+  .hook-box strong { color:#FF2200; font-weight:700; }
+
+  /* === FOOTER — thick rule === */
+  .footer {
+    border-top:3px solid #000000;
+    padding-top:16px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-l { font-family:'Space Mono',monospace; font-size:12px; color:#555; }
+  .footer-r { font-family:'Space Mono',monospace; font-size:13px; font-weight:700; color:#000; }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.3); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="topbar">
+    <span class="topbar-brand">Hospitality SaaS GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+  <div class="body">
+    <div class="heading-block">
+      <h1 class="main-heading">Your Hospitality SaaS Lead Magnets Are Attracting the Wrong Hoteliers</h1>
+    </div>
+    <p class="subtitle">And it's costing you more than you think</p>
+    <div class="hook-box">
+      <p>Most vendors optimise for <strong>downloads.</strong> The ones winning pipeline optimise for <strong>purchase intent.</strong> There's a big difference.</p>
+    </div>
+    <div class="footer">
+      <span class="footer-l">HOSPITALITY-SAAS-GTM · 2026</span>
+      <span class="footer-r">SWIPE TO FIND OUT WHY →</span>
+    </div>
+  </div>
+</div>
+<div class="label">Style 9 — Neo-Brutalism</div>
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

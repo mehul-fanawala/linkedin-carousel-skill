@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 13 — Swiss International</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #CCCCCC;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #FFFFFF;
+    display: grid;
+    /* Swiss: strict typographic grid — not a flex column */
+    /* 3 rows: header rule band, main body, footer rule band */
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* === HEADER BAND — thin rule + meta === */
+  /* No topbar box. Just a hairline rule separating brand/count metadata */
+  .header-band {
+    padding: 40px 80px 20px;
+    border-bottom: 1px solid #000000;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+  }
+  .meta-brand {
+    font-family: 'Archivo', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #000000;
+  }
+  .meta-topic {
+    font-family: 'Archivo', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #777777;
+    text-align: center;
+  }
+  .meta-count {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    color: #E30613; /* Swiss red */
+    text-align: right;
+  }
+
+  /* === MAIN BODY — Swiss typographic grid === */
+  .main-body {
+    padding: 48px 80px 40px;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 0;
+    column-gap: 40px;
+  }
+
+  /* Left column: big red slide number — the structural anchor */
+  /* In Swiss design, the slide number IS a primary typographic element */
+  .slide-number {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 4px;
+  }
+  .slide-num-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 96px;
+    line-height: 1.0;
+    color: #E30613;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    letter-spacing: -2px;
+  }
+  .slide-num-rule {
+    flex: 1;
+    width: 1px;
+    background: #E30613;
+    margin: 12px auto 0;
+  }
+
+  /* Right column top: heading */
+  .heading-area {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .category-label {
+    font-family: 'Archivo', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #E30613;
+    margin-bottom: 28px;
+    border-left: 3px solid #E30613;
+    padding-left: 12px;
+  }
+  .main-heading {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 58px;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    color: #000000;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    font-family: 'Archivo', sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: #555555;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+
+  /* Right column bottom: hook — pure typographic treatment, no box */
+  .hook-area {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    border-top: 1px solid #000000;
+    padding-top: 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .hook-text {
+    font-family: 'Archivo', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #222222;
+  }
+  .hook-text strong {
+    font-weight: 600;
+    color: #000000;
+  }
+  .hook-cta {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #E30613;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* === FOOTER BAND — thin rule + metadata === */
+  .footer-band {
+    border-top: 1px solid #000000;
+    padding: 16px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-meta {
+    font-family: 'Archivo', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #AAAAAA;
+  }
+  .footer-rule-indicator {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .footer-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #E30613;
+  }
+  .footer-dot-grey {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #CCCCCC;
+  }
+
+  /* === LABEL === */
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.30);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Header band: hairline rule + 3-column meta -->
+  <div class="header-band">
+    <span class="meta-brand">Hospitality SaaS GTM</span>
+    <span class="meta-topic">Lead Generation Strategy</span>
+    <span class="meta-count">01</span>
+  </div>
+
+  <!-- Main body: 2-column Swiss grid -->
+  <div class="main-body">
+
+    <!-- Left: big red rotated slide number -->
+    <div class="slide-number">
+      <span class="slide-num-text">01</span>
+      <div class="slide-num-rule"></div>
+    </div>
+
+    <!-- Right top: heading area -->
+    <div class="heading-area">
+      <span class="category-label">The Wrong-Fit Problem</span>
+      <h1 class="main-heading">Your Lead Magnets Are Attracting the Wrong Hoteliers</h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <!-- Right bottom: hook — typographic, no box -->
+    <div class="hook-area">
+      <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+      <span class="hook-cta">Swipe →</span>
+    </div>
+
+  </div>
+
+  <!-- Footer band -->
+  <div class="footer-band">
+    <span class="footer-meta">Hospitality-SaaS-GTM · 2026</span>
+    <div class="footer-rule-indicator">
+      <div class="footer-dot"></div>
+      <div class="footer-dot-grey"></div>
+      <div class="footer-dot-grey"></div>
+      <div class="footer-dot-grey"></div>
+      <div class="footer-dot-grey"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="label">Style 13 — Swiss International</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

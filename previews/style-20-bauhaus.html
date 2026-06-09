@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 20 — Bauhaus Geometric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#222; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#F2EEDF; /* warm Bauhaus cream */
+    position:relative; overflow:hidden;
+  }
+
+  /* ============================================================
+     BAUHAUS GEOMETRIC — Structural CSS shapes ARE the layout
+     Principles: primary colours, geometric purity, form=function
+     Every shape serves both decoration AND structure.
+  ============================================================ */
+
+  /* === BACKGROUND GEOMETRY — the composition === */
+
+  /* Large red circle — top right, partially clipped */
+  /* In Bauhaus design the circle is the universal form */
+  .circle-red {
+    position:absolute;
+    top:-160px; right:-160px;
+    width:680px; height:680px;
+    border-radius:50%;
+    background:#E63329;
+    z-index:0;
+  }
+  /* Large black rectangle — lower left band (grounds the composition) */
+  .rect-black {
+    position:absolute;
+    left:0; bottom:0;
+    width:480px; height:220px;
+    background:#1A1A1A;
+    z-index:0;
+  }
+  /* Yellow circle — mid-right, smaller (secondary accent) */
+  .circle-yellow {
+    position:absolute;
+    bottom:220px; left:400px;
+    width:80px; height:80px;
+    border-radius:50%;
+    background:#F5C842;
+    z-index:1;
+  }
+  /* Blue horizontal bar — cuts across mid-canvas */
+  .bar-blue {
+    position:absolute;
+    top:440px; left:0; right:0;
+    height:6px;
+    background:#1B4F9C;
+    z-index:1;
+  }
+  /* Thin black vertical lines — Mondrian grid reference */
+  .grid-v1 {
+    position:absolute;
+    top:0; left:480px;
+    width:4px; height:440px;
+    background:#1A1A1A;
+    z-index:1;
+  }
+  .grid-h1 {
+    position:absolute;
+    top:116px; right:0;
+    height:4px; width:440px;
+    background:#1A1A1A;
+    z-index:1;
+  }
+
+  /* === TOPBAR — pure geometric, no softness === */
+  .topbar {
+    position:relative; z-index:10;
+    height:116px;
+    background:transparent;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 80px;
+  }
+  .tb-brand {
+    font-family:'Space Mono', monospace;
+    font-size:11px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase;
+    color:#1A1A1A;
+    /* Sits above the circle shape — light part of canvas */
+    position:relative; z-index:2;
+  }
+  /* Slide count as a bold Bauhaus label in a red box */
+  .tb-count-wrap {
+    background:#E63329;
+    padding:10px 22px;
+    position:relative; z-index:2;
+  }
+  .tb-count {
+    font-family:'Jost', sans-serif;
+    font-size:15px; font-weight:900;
+    color:#FFFFFF;
+    letter-spacing:2px;
+  }
+
+  /* === MAIN CONTENT === */
+  .content {
+    position:absolute;
+    top:116px; left:0; right:0; bottom:0;
+    padding:40px 80px 44px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+    z-index:2;
+  }
+
+  /* TOP: category + heading */
+  .top-block {}
+  .category-bar {
+    display:inline-flex; align-items:center; gap:14px;
+    margin-bottom:28px;
+  }
+  .cat-line {
+    width:40px; height:4px; background:#1A1A1A; flex-shrink:0;
+  }
+  .cat-label {
+    font-family:'Space Mono', monospace;
+    font-size:10px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase;
+    color:#1A1A1A;
+  }
+  .main-heading {
+    font-family:'Jost', sans-serif;
+    font-size:62px; font-weight:900;
+    line-height:1.08; letter-spacing:-1px;
+    text-transform:uppercase;
+    color:#1A1A1A;
+    max-width:820px;
+  }
+  .main-heading span { color:#E63329; }
+
+  /* MID: subtitle — sits on/near the blue bar */
+  .subtitle {
+    font-family:'Jost', sans-serif;
+    font-size:22px; font-weight:300;
+    font-style:italic;
+    color:#1A1A1A;
+    border-left:4px solid #1B4F9C;
+    padding-left:18px;
+    margin-top:8px;
+  }
+
+  /* BOTTOM: hook — white box on the black rectangle */
+  .hook-box {
+    background:#F2EEDF;
+    border:3px solid #1A1A1A;
+    padding:24px 32px;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:24px;
+    /* Sits over the black rect — contrast by design */
+    position:relative; z-index:3;
+    margin-bottom:4px;
+  }
+  .hook-text {
+    font-family:'Jost', sans-serif;
+    font-size:20px; font-weight:400;
+    line-height:1.60; color:#1A1A1A;
+  }
+  .hook-text strong {
+    font-weight:700; color:#E63329;
+  }
+  .hook-cta {
+    font-family:'Space Mono', monospace;
+    font-size:11px; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase;
+    color:#1A1A1A; white-space:nowrap; flex-shrink:0;
+    padding-top:4px;
+  }
+
+  /* FOOTER strip — white on black */
+  .footer-row {
+    display:flex; align-items:center; justify-content:space-between;
+    /* white text on the black rect below */
+  }
+  .footer-l {
+    font-family:'Space Mono', monospace;
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:#FFFFFF;
+  }
+  .footer-r {
+    font-family:'Jost', sans-serif;
+    font-size:11px; font-weight:700;
+    letter-spacing:1.5px; text-transform:uppercase;
+    color:#F5C842;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(0,0,0,0.30); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Geometric shapes — they ARE the layout -->
+  <div class="circle-red"></div>
+  <div class="bar-blue"></div>
+  <div class="grid-v1"></div>
+  <div class="grid-h1"></div>
+  <div class="rect-black"></div>
+  <div class="circle-yellow"></div>
+
+  <div class="topbar">
+    <span class="tb-brand">Hospitality SaaS GTM</span>
+    <div class="tb-count-wrap"><span class="tb-count">01 / 11</span></div>
+  </div>
+
+  <div class="content">
+    <div class="top-block">
+      <div class="category-bar">
+        <div class="cat-line"></div>
+        <span class="cat-label">Lead Generation · 2026</span>
+      </div>
+      <h1 class="main-heading">Your Lead Magnets Are<br>Attracting the <span>Wrong</span><br>Hoteliers</h1>
+      <p class="subtitle">And it's costing you more than you think</p>
+    </div>
+
+    <div>
+      <div class="hook-box">
+        <p class="hook-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+        <span class="hook-cta">Swipe →</span>
+      </div>
+      <div class="footer-row">
+        <span class="footer-l">Hospitality-SaaS-GTM · 2026</span>
+        <span class="footer-r">Swipe to find out why →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 20 — Bauhaus Geometric</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

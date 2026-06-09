@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 30 — Kanban</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#111; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    background:#F1F2F4;
+    display:flex; flex-direction:column;
+    font-family:'Inter', system-ui, sans-serif;
+    color:#172B4D;
+  }
+
+  /* ============================================================
+     KANBAN BOARD — Linear / Jira / Trello project board view
+     Structural DNA:
+     1. Board header (project name + sprint + team avatars)
+     2. Horizontal status columns (Backlog | In Progress | Done)
+     3. Column header: status dot + name + card count badge
+     4. Card stack inside each column:
+        — tag chip (category) + card title + meta row (avatar + date)
+     5. Add-card footer row per column
+     No other style uses horizontal adjacent status columns.
+  ============================================================ */
+
+  /* === TOPBAR — Board header === */
+  .topbar {
+    flex-shrink:0; height:56px;
+    background:#FFFFFF; border-bottom:1px solid #DFE1E6;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 40px;
+  }
+  .topbar-left { display:flex; align-items:center; gap:12px; }
+  .project-icon {
+    width:30px; height:30px; border-radius:6px;
+    background:#0052CC; display:flex; align-items:center; justify-content:center;
+    font-size:15px; flex-shrink:0;
+  }
+  .project-name { font-size:15px; font-weight:600; color:#172B4D; }
+  .board-sep { color:#DFE1E6; font-size:14px; }
+  .board-name { font-size:14px; font-weight:400; color:#42526E; }
+  .sprint-badge {
+    background:#EBECF0; border-radius:4px;
+    padding:3px 10px; font-size:12px; font-weight:500; color:#42526E;
+  }
+  .topbar-right { display:flex; align-items:center; gap:16px; }
+  .team-avatars { display:flex; }
+  .team-av {
+    width:28px; height:28px; border-radius:50%;
+    border:2px solid #FFFFFF;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700; color:#FFFFFF;
+    margin-left:-6px;
+  }
+  .team-av:first-child { margin-left:0; }
+  .slide-num { font-size:12px; font-weight:600; color:#0052CC; background:#EAF0FB; border-radius:20px; padding:4px 12px; }
+
+  /* === VIEW TABS === */
+  .view-tabs {
+    flex-shrink:0; height:40px;
+    background:#FFFFFF; border-bottom:1px solid #DFE1E6;
+    display:flex; align-items:flex-end; padding:0 40px; gap:0;
+  }
+  .vtab {
+    padding:0 16px 10px;
+    font-size:13px; font-weight:500; color:#42526E; cursor:default;
+  }
+  .vtab.active {
+    color:#0052CC; border-bottom:2px solid #0052CC; font-weight:600;
+  }
+  .vtab-count {
+    display:inline-block; margin-left:6px;
+    background:#EBECF0; border-radius:10px;
+    padding:0px 6px; font-size:11px; font-weight:600; color:#42526E;
+  }
+
+  /* === BOARD BODY === */
+  .board-body {
+    flex:1; padding:16px 24px;
+    display:flex; gap:12px;
+    overflow:hidden;
+  }
+
+  /* === COLUMN === */
+  .column {
+    flex:1; display:flex; flex-direction:column;
+    background:#EBECF0; border-radius:6px;
+    overflow:hidden;
+  }
+  .col-header {
+    padding:12px 14px 8px;
+    display:flex; align-items:center; gap:8px;
+    flex-shrink:0;
+  }
+  .status-dot {
+    width:10px; height:10px; border-radius:50%; flex-shrink:0;
+  }
+  .col-title { font-size:13px; font-weight:600; color:#42526E; flex:1; text-transform:uppercase; letter-spacing:0.5px; }
+  .col-count {
+    background:#DFE1E6; border-radius:10px;
+    padding:1px 8px; font-size:11px; font-weight:700; color:#42526E;
+  }
+  .col-cards { flex:1; padding:0 8px 8px; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+  .col-add {
+    flex-shrink:0; padding:8px 14px;
+    font-size:13px; color:#42526E; cursor:default;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* === CARD === */
+  .card {
+    background:#FFFFFF; border-radius:6px;
+    padding:12px 14px;
+    box-shadow:0 1px 2px rgba(23,43,77,0.06), 0 2px 4px rgba(23,43,77,0.04);
+    display:flex; flex-direction:column; gap:8px;
+    flex-shrink:0;
+  }
+  .card-tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .tag {
+    border-radius:3px; padding:2px 8px;
+    font-size:11px; font-weight:600; letter-spacing:0.3px;
+  }
+  .tag-blue   { background:#DEEBFF; color:#0052CC; }
+  .tag-orange { background:#FFF0B3; color:#974F0C; }
+  .tag-green  { background:#E3FCEF; color:#006644; }
+  .tag-red    { background:#FFEBE6; color:#BF2600; }
+  .tag-purple { background:#EAE6FF; color:#403294; }
+  .card-title {
+    font-size:14px; font-weight:500; color:#172B4D; line-height:1.4;
+  }
+  .card-meta {
+    display:flex; align-items:center; gap:8px;
+  }
+  .card-av {
+    width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:700; color:#FFFFFF;
+  }
+  .card-date { font-size:12px; color:#6B778C; flex:1; }
+  .card-icons { display:flex; gap:8px; align-items:center; }
+  .icon-badge { font-size:12px; color:#6B778C; display:flex; align-items:center; gap:3px; }
+  /* Progress bar on card */
+  .card-progress { display:flex; flex-direction:column; gap:3px; }
+  .progress-label { font-size:11px; color:#6B778C; display:flex; justify-content:space-between; }
+  .progress-track { height:4px; background:#EBECF0; border-radius:2px; overflow:hidden; }
+  .progress-fill { height:100%; border-radius:2px; background:#0052CC; }
+
+  /* Done column — cards have green-ish tint */
+  .col-done .card { border-left:3px solid #36B37E; }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.25); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Board topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="project-icon">🏨</div>
+      <span class="project-name">Hospitality SaaS GTM</span>
+      <span class="board-sep">/</span>
+      <span class="board-name">Lead Magnet Strategy Board</span>
+      <span class="sprint-badge">Sprint 4 · Jun 9</span>
+    </div>
+    <div class="topbar-right">
+      <div class="team-avatars">
+        <div class="team-av" style="background:#0052CC">M</div>
+        <div class="team-av" style="background:#794BC4">S</div>
+        <div class="team-av" style="background:#00BA7C">J</div>
+        <div class="team-av" style="background:#FF5630">A</div>
+      </div>
+      <span class="slide-num">01 / 11</span>
+    </div>
+  </div>
+
+  <!-- View tabs -->
+  <div class="view-tabs">
+    <div class="vtab active">Board<span class="vtab-count">11</span></div>
+    <div class="vtab">List</div>
+    <div class="vtab">Timeline</div>
+    <div class="vtab">Backlog</div>
+  </div>
+
+  <!-- Board body — horizontal columns -->
+  <div class="board-body">
+
+    <!-- Column 1: Backlog -->
+    <div class="column">
+      <div class="col-header">
+        <div class="status-dot" style="background:#97A0AF"></div>
+        <span class="col-title">Backlog</span>
+        <span class="col-count">3</span>
+      </div>
+      <div class="col-cards">
+        <div class="card">
+          <div class="card-tags">
+            <span class="tag tag-orange">Low Priority</span>
+            <span class="tag tag-blue">Research</span>
+          </div>
+          <div class="card-title">Audit current eBook download-to-demo conversion rates by segment</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#6B778C">?</div>
+            <span class="card-date">Unassigned · No due date</span>
+            <div class="card-icons"><span class="icon-badge">💬 2</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="tag tag-purple">Data</span></div>
+          <div class="card-title">Benchmark 5 competitor lead magnets across PMS, RMS, Channel Mgr verticals</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#794BC4">S</div>
+            <span class="card-date">Jun 20</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-add">+ Add card</div>
+    </div>
+
+    <!-- Column 2: In Progress -->
+    <div class="column">
+      <div class="col-header">
+        <div class="status-dot" style="background:#0052CC"></div>
+        <span class="col-title">In Progress</span>
+        <span class="col-count">3</span>
+      </div>
+      <div class="col-cards">
+        <div class="card">
+          <div class="card-tags">
+            <span class="tag tag-red">High Priority</span>
+            <span class="tag tag-blue">Calculator</span>
+          </div>
+          <div class="card-title">Build OTA Commission Leak Calculator — inputs: room rev, OTA mix, commission rates</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#0052CC">M</div>
+            <span class="card-date">Due Jun 14</span>
+            <div class="card-icons"><span class="icon-badge">📎 3</span><span class="icon-badge">💬 8</span></div>
+          </div>
+          <div class="card-progress">
+            <div class="progress-label"><span>Build progress</span><span>65%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="tag tag-green">Content</span></div>
+          <div class="card-title">PMS Evaluation Scorecard — 20+ questions to ask any vendor before signing</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#00BA7C">J</div>
+            <span class="card-date">Due Jun 16</span>
+            <div class="card-icons"><span class="icon-badge">💬 4</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="tag tag-blue">Gating</span></div>
+          <div class="card-title">Implement soft-gate: show first result free, require email for full report</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#0052CC">M</div>
+            <span class="card-date">Due Jun 11</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-add">+ Add card</div>
+    </div>
+
+    <!-- Column 3: Done -->
+    <div class="column col-done">
+      <div class="col-header">
+        <div class="status-dot" style="background:#36B37E"></div>
+        <span class="col-title">Done</span>
+        <span class="col-count">5</span>
+      </div>
+      <div class="col-cards">
+        <div class="card">
+          <div class="card-tags"><span class="tag tag-green">Complete</span><span class="tag tag-blue">Strategy</span></div>
+          <div class="card-title">4-Question Framework — role specificity, cost of inaction, standalone value, self-qualification</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#0052CC">M</div>
+            <span class="card-date">Completed Jun 7</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="tag tag-green">Complete</span></div>
+          <div class="card-title">RevPAR Opportunity Calculator — 50-room property gains $76K/yr from 5% uplift</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#794BC4">S</div>
+            <span class="card-date">Completed Jun 5</span>
+            <div class="card-icons"><span class="icon-badge">💬 12</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="tag tag-green">Complete</span></div>
+          <div class="card-title">Distribution audit — Hotel Tech Report, comparison pages, high-intent blog posts</div>
+          <div class="card-meta">
+            <div class="card-av" style="background:#00BA7C">J</div>
+            <span class="card-date">Completed Jun 3</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-add">+ Add card</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="label">Style 30 — Kanban Board</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

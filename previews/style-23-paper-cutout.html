@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 23 — Paper Cutout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#D4C9B0; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    /* Craft paper base */
+    background:#E8E0CC;
+    position:relative; overflow:hidden;
+  }
+
+  /* ============================================================
+     PAPER CUTOUT — Layered coloured paper sheets with depth
+     Key principle: every content element is a physical "paper"
+     with a shadow beneath it. Layers build up z-depth.
+     No flat design — everything has material weight.
+  ============================================================ */
+
+  /* === PAPER TEXTURE — subtle kraft paper grain === */
+  .paper-base {
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:0; mix-blend-mode:multiply;
+  }
+
+  /* === LAYER 1: Large background colour tear === */
+  /* A large irregular-edged coloured paper behind content */
+  .bg-paper-terracotta {
+    position:absolute;
+    top:-40px; left:-40px;
+    width:760px; height:760px;
+    background:#D4604A; /* terracotta */
+    border-radius:12px 60% 20px 80% / 20px 80% 60px 40%;
+    /* Layered paper shadow: offset, soft */
+    box-shadow:12px 12px 0 rgba(0,0,0,0.12), 24px 24px 0 rgba(0,0,0,0.06);
+    z-index:1;
+    transform:rotate(-3deg);
+  }
+  /* Sage coloured strip — bottom right */
+  .bg-paper-sage {
+    position:absolute;
+    bottom:-60px; right:-60px;
+    width:600px; height:500px;
+    background:#6A9E78; /* sage green */
+    border-radius:80% 16px 60% 20px / 60% 20px 80% 12px;
+    box-shadow:10px 10px 0 rgba(0,0,0,0.10), 20px 20px 0 rgba(0,0,0,0.05);
+    z-index:1;
+    transform:rotate(2deg);
+  }
+  /* Yellow accent paper — small, mid-left */
+  .bg-paper-yellow {
+    position:absolute;
+    bottom:280px; left:60px;
+    width:200px; height:130px;
+    background:#F2D060;
+    border-radius:20px 60% 20px 40% / 40% 20px 60% 20px;
+    box-shadow:8px 8px 0 rgba(0,0,0,0.10);
+    z-index:2;
+    transform:rotate(-1deg);
+  }
+
+  /* === LAYER 2: WHITE CONTENT CARD — the main "sheet" ===
+     The primary white paper card contains the heading.
+     It sits above the coloured papers and has a deep drop shadow.
+  */
+  .main-card {
+    position:absolute;
+    top:80px; left:60px; right:60px;
+    /* Height: most of the canvas — content stacks inside */
+    bottom:120px;
+    background:#FFFFFF;
+    border-radius:20px;
+    /* Three-layer paper shadow for realistic stacking depth */
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.08),
+      0 12px 32px rgba(0,0,0,0.12),
+      0 24px 60px rgba(0,0,0,0.10);
+    z-index:3;
+    display:flex; flex-direction:column;
+    padding:44px 64px 44px;
+    overflow:hidden;
+  }
+  /* Paper texture on the white card — very subtle */
+  .main-card::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    border-radius:20px;
+    pointer-events:none; z-index:0;
+  }
+
+  /* TOPBAR — inside the white card, clean */
+  .card-topbar {
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1.5px solid #EDE8DF;
+    padding-bottom:20px;
+    margin-bottom:32px;
+    position:relative; z-index:1;
+  }
+  .tb-brand {
+    font-family:'Nunito', sans-serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:2.5px; text-transform:uppercase;
+    color:#B0A89A;
+  }
+  /* Count as a coloured cutout tab — the link to the paper layers */
+  .tb-count-tab {
+    background:#D4604A;
+    border-radius:20px;
+    padding:6px 18px;
+    box-shadow:3px 3px 0 rgba(0,0,0,0.12);
+  }
+  .tb-count {
+    font-family:'Nunito', sans-serif;
+    font-size:13px; font-weight:800;
+    color:#FFFFFF;
+  }
+
+  /* CARD BODY */
+  .card-body {
+    flex:1; display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; z-index:1;
+  }
+
+  /* Heading area */
+  .heading-area {}
+  /* Coloured category sticker — torn paper look */
+  .category-sticker {
+    display:inline-flex; align-items:center; gap:10px;
+    background:#F2D060;
+    border-radius:6px 16px 6px 16px;
+    padding:6px 18px;
+    margin-bottom:24px;
+    box-shadow:3px 3px 0 rgba(0,0,0,0.10);
+    transform:rotate(-0.5deg);
+  }
+  .sticker-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:#D4604A; flex-shrink:0;
+  }
+  .sticker-text {
+    font-family:'Nunito', sans-serif;
+    font-size:11px; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase;
+    color:#5A3A1A;
+  }
+  .main-heading {
+    font-family:'Fraunces', serif;
+    font-size:58px; font-weight:700;
+    line-height:1.16; letter-spacing:-0.5px;
+    color:#2A2420;
+  }
+  .main-heading em {
+    font-style:italic; color:#D4604A;
+  }
+  .subtitle {
+    font-family:'Nunito', sans-serif;
+    font-size:22px; font-weight:300;
+    font-style:italic; color:#7A7068;
+    margin-top:14px;
+  }
+
+  /* HOOK area — a secondary coloured paper note inside the white card */
+  .note-card {
+    background:#EBF3EC; /* very light sage */
+    border-radius:12px;
+    border-left:4px solid #6A9E78;
+    padding:24px 28px;
+    box-shadow:4px 4px 0 rgba(0,0,0,0.06), 8px 8px 0 rgba(0,0,0,0.03);
+    transform:rotate(0.3deg); /* very slight tilt — paper on table */
+  }
+  .note-inner {
+    display:flex; align-items:flex-start; justify-content:space-between; gap:20px;
+    transform:rotate(-0.3deg); /* counter-rotate text for readability */
+  }
+  .note-text {
+    font-family:'Nunito', sans-serif;
+    font-size:20px; line-height:1.65; font-weight:400;
+    color:#2A3A2C;
+  }
+  .note-text strong {
+    font-weight:700; color:#2A4A2C;
+  }
+  .note-cta {
+    font-family:'Nunito', sans-serif;
+    font-size:12px; font-weight:700;
+    letter-spacing:1.5px; text-transform:uppercase;
+    color:#6A9E78; white-space:nowrap; flex-shrink:0;
+    padding-top:2px;
+  }
+
+  /* === LAYER 3: BOTTOM LABEL STRIP === */
+  /* A small coloured strip peeking from below the card */
+  .bottom-strip {
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:120px;
+    background:#D4604A;
+    z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 80px;
+    box-shadow:0 -4px 20px rgba(0,0,0,0.12);
+  }
+  .strip-l {
+    font-family:'Nunito', sans-serif;
+    font-size:11px; font-weight:600;
+    letter-spacing:2.5px; text-transform:uppercase;
+    color:rgba(255,255,255,0.65);
+  }
+  .strip-r {
+    font-family:'Fraunces', serif;
+    font-size:15px; font-weight:600;
+    font-style:italic; color:#FFFFFF;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(0,0,0,0.30); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Background colour papers — lower layers -->
+  <div class="bg-paper-terracotta"></div>
+  <div class="bg-paper-sage"></div>
+  <div class="bg-paper-yellow"></div>
+  <div class="paper-base"></div>
+
+  <!-- Main white card — the primary content layer -->
+  <div class="main-card">
+    <div class="card-topbar">
+      <span class="tb-brand">Hospitality SaaS GTM</span>
+      <div class="tb-count-tab"><span class="tb-count">01 / 11</span></div>
+    </div>
+    <div class="card-body">
+      <div class="heading-area">
+        <div class="category-sticker">
+          <div class="sticker-dot"></div>
+          <span class="sticker-text">GTM Strategy · 2026</span>
+        </div>
+        <h1 class="main-heading">Your Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+        <p class="subtitle">And it's costing you more than you think</p>
+      </div>
+
+      <!-- Note card — a second paper layer inside the white card -->
+      <div class="note-card">
+        <div class="note-inner">
+          <p class="note-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong></p>
+          <span class="note-cta">Swipe →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom terracotta strip — peeks below the white card -->
+  <div class="bottom-strip">
+    <span class="strip-l">Hospitality-SaaS-GTM · 2026</span>
+    <span class="strip-r">Swipe to find out why →</span>
+  </div>
+</div>
+
+<div class="label">Style 23 — Paper Cutout</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

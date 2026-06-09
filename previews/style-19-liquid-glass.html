@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 19 — Liquid Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#000010; width:100vw; height:100vh; overflow:hidden; }
+  #stage {
+    width:1080px; height:1080px;
+    position:absolute; top:0; left:0;
+    transform-origin:top left;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ========================================================
+     LIQUID GLASS — Apple iOS 26 / visionOS design language
+     Key principles:
+     - The background IS the content: large soft blobs of pure colour
+     - UI elements are glass panels that reveal and refract the bg through them
+     - No solid fills on panels — everything is translucent
+     - Specular rim highlights (top/left edge of panels)
+     - Ultra-thin separator lines
+     - SF Pro → Inter (nearest Google Fonts equivalent)
+  ======================================================== */
+
+  /* === BACKGROUND — vivid colour blobs (the content under the glass) === */
+  .bg-layer {
+    position:absolute; inset:0;
+    /* Multiple large gradient orbs create the colour field */
+    background:
+      radial-gradient(ellipse at 15% 20%, #5E5CE6 0%, transparent 45%),   /* Apple purple */
+      radial-gradient(ellipse at 80% 15%, #30D158 0%, transparent 40%),   /* Apple green */
+      radial-gradient(ellipse at 75% 80%, #FF375F 0%, transparent 42%),   /* Apple red/pink */
+      radial-gradient(ellipse at 20% 80%, #0A84FF 0%, transparent 45%),   /* Apple blue */
+      radial-gradient(ellipse at 50% 50%, #FF9F0A 0%, transparent 35%),   /* Apple orange, center */
+      #0A0A14;
+    pointer-events:none; z-index:0;
+  }
+  /* Subtle white noise for glass refraction texture */
+  .bg-noise {
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:1; mix-blend-mode:screen;
+  }
+
+  /* === TOPBAR — thin glass bar === */
+  /* Liquid Glass topbar: ultra-thin (52px), fully translucent, specular rim at top */
+  .topbar {
+    position:relative; z-index:10;
+    flex-shrink:0;
+    height:52px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(40px) saturate(1.8) brightness(1.05);
+    -webkit-backdrop-filter:blur(40px) saturate(1.8) brightness(1.05);
+    /* Specular rim: bright 1px top edge, subtle bottom separator */
+    border-top:1px solid rgba(255,255,255,0.35);
+    border-bottom:0.5px solid rgba(255,255,255,0.12);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 56px;
+  }
+  .tb-brand {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:11px; font-weight:500;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+  }
+  .tb-count {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:13px; font-weight:600;
+    color:rgba(255,255,255,0.80);
+    /* Tiny glass pill for the count */
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:0.5px solid rgba(255,255,255,0.25);
+    border-radius:20px;
+    padding:5px 16px;
+  }
+
+  /* === BODY === */
+  .body {
+    position:relative; z-index:2;
+    /* Stage is position:relative with bg layers — body fills remaining space */
+    height:calc(1080px - 52px);
+    padding:36px 56px 44px;
+    display:flex; flex-direction:column;
+    justify-content:space-between;
+  }
+
+  /* TOP: eyebrow + heading */
+  .top-content {}
+  .eyebrow {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:12px; font-weight:500;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(255,255,255,0.45);
+    margin-bottom:24px;
+  }
+  /* The heading sits OUTSIDE a glass panel — it's the raw content under the glass */
+  .main-heading {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:62px; font-weight:700;
+    line-height:1.12; letter-spacing:-1.5px;
+    color:#FFFFFF;
+    max-width:900px;
+    /* Very subtle text shadow for depth against the blobs */
+    text-shadow:0 2px 24px rgba(0,0,0,0.40);
+  }
+  .main-heading span {
+    /* The accent word appears through a coloured glass tint */
+    color:rgba(255,255,255,0.95);
+    background:linear-gradient(135deg, #30D158, #0A84FF);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  /* MIDDLE: glass subtitle capsule */
+  .glass-subtitle {
+    margin-top:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(255,255,255,0.10);
+    backdrop-filter:blur(20px) saturate(1.5);
+    -webkit-backdrop-filter:blur(20px) saturate(1.5);
+    border:0.5px solid rgba(255,255,255,0.22);
+    border-radius:40px;
+    padding:10px 24px;
+    /* Specular top highlight on the capsule */
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.20), 0 4px 16px rgba(0,0,0,0.20);
+  }
+  .glass-subtitle-text {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:20px; font-weight:400;
+    font-style:italic;
+    color:rgba(255,255,255,0.75);
+  }
+
+  /* === GLASS HOOK PANEL — THE LIQUID GLASS SIGNATURE ===
+     A large, generously padded frosted glass panel.
+     The Liquid Glass difference from Frutiger Aero:
+     - Darker tint (less milky, more pure translucent)
+     - Much larger blur radius (40–60px)
+     - Specular highlights (rim lighting)
+     - Very subtle inner refraction (second lighter layer inside)
+     - Continuous radius (no compound curves — pure, clean geometry)
+  */
+  .glass-panel {
+    background:rgba(255,255,255,0.10);
+    backdrop-filter:blur(60px) saturate(2.0) brightness(1.10);
+    -webkit-backdrop-filter:blur(60px) saturate(2.0) brightness(1.10);
+    border-radius:28px;
+    /* Rim: bright top/left edge, faint bottom/right */
+    border:0.5px solid rgba(255,255,255,0.28);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,0.30),   /* top specular rim */
+      inset 1.5px 0 0 rgba(255,255,255,0.15),    /* left specular rim */
+      0 20px 60px rgba(0,0,0,0.25),              /* outer shadow */
+      0 4px 16px rgba(0,0,0,0.15);
+    padding:36px 44px;
+    position:relative;
+    overflow:hidden;
+  }
+  /* Inner glass refraction — a very subtle lighter oval at center-top */
+  .glass-panel::before {
+    content:'';
+    position:absolute;
+    top:-20%; left:10%; right:10%;
+    height:50%;
+    background:radial-gradient(ellipse, rgba(255,255,255,0.07) 0%, transparent 70%);
+    pointer-events:none;
+    border-radius:50%;
+  }
+  .panel-inner {
+    position:relative; z-index:1;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:32px;
+  }
+  .panel-text {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:22px; line-height:1.62; font-weight:400;
+    color:rgba(255,255,255,0.80);
+  }
+  .panel-text strong {
+    font-weight:600; color:rgba(255,255,255,0.97);
+  }
+  /* SF Pro style arrow button */
+  .panel-cta {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:13px; font-weight:600;
+    letter-spacing:0.5px;
+    color:rgba(255,255,255,0.90);
+    background:rgba(255,255,255,0.14);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:0.5px solid rgba(255,255,255,0.25);
+    border-radius:20px;
+    padding:10px 20px;
+    white-space:nowrap; flex-shrink:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.20);
+  }
+
+  /* === FOOTER — ultra-thin separator + metadata === */
+  .footer {
+    border-top:0.5px solid rgba(255,255,255,0.12);
+    padding-top:14px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .footer-l {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:11px; font-weight:400;
+    letter-spacing:1.5px; text-transform:uppercase;
+    color:rgba(255,255,255,0.30);
+  }
+  .footer-r {
+    font-family:'Inter', system-ui, sans-serif;
+    font-size:11px; font-weight:500;
+    color:rgba(255,255,255,0.45);
+    letter-spacing:0.5px;
+  }
+
+  .label { position:fixed; bottom:48px; left:50%; transform:translateX(-50%); font-family:system-ui,sans-serif; font-size:13px; color:rgba(255,255,255,0.25); pointer-events:none; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg-layer"></div>
+  <div class="bg-noise"></div>
+
+  <!-- Glass topbar — thin, specular rim, fully translucent -->
+  <div class="topbar">
+    <span class="tb-brand">Hospitality SaaS GTM</span>
+    <span class="tb-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <div class="top-content">
+      <p class="eyebrow">GTM Strategy · 2026</p>
+      <h1 class="main-heading">Your Lead Magnets Are Attracting the <span>Wrong Hoteliers</span></h1>
+      <div class="glass-subtitle">
+        <span class="glass-subtitle-text">And it's costing you more than you think</span>
+      </div>
+    </div>
+
+    <!-- Liquid Glass panel — THE structural signature -->
+    <div class="glass-panel">
+      <div class="panel-inner">
+        <p class="panel-text">Most vendors optimise for downloads. The ones winning pipeline optimise for <strong>purchase intent.</strong> There's a big difference.</p>
+        <span class="panel-cta">Swipe →</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="footer-l">Hospitality-SaaS-GTM · 2026</span>
+      <span class="footer-r">Swipe to find out why</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 19 — Liquid Glass</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth/1080, window.innerHeight/1080);
+    stage.style.transform = `translate(${(window.innerWidth-1080*s)/2}px,${(window.innerHeight-1080*s)/2}px) scale(${s})`;
+  }
+  resize(); window.addEventListener('resize', resize);
+</script>
+</body>
+</html>

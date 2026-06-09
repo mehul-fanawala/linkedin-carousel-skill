@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 4 — Burgundy Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #4A1020;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1080px; height: 1080px;
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: top left;
+    background: #FBF8F4;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 2px burg line at very top */
+  .top-line {
+    height: 2px;
+    background: #6B1E2E;
+    flex-shrink: 0;
+  }
+
+  /* Topbar */
+  .topbar {
+    flex-shrink: 0;
+    background: #FBF8F4;
+    border-bottom: 1px solid #DDD0C8;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-brand {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #B09898;
+  }
+  .topbar-count {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 13px;
+    color: #6B1E2E;
+  }
+
+  /* Two-column body */
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+  }
+
+  /* LEFT COLUMN */
+  .left-col {
+    flex: 1;
+    padding: 48px 48px 52px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .left-top {
+    /* top group */
+  }
+  .year-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #B07820;
+    margin-bottom: 12px;
+  }
+  .burg-rule {
+    width: 48px; height: 2px;
+    background: #6B1E2E;
+    margin-bottom: 22px;
+  }
+  .main-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1A0A10;
+  }
+  .main-heading em {
+    color: #902840;
+    font-style: normal;
+  }
+  .subtitle {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 21px;
+    color: #7A5A60;
+    margin-top: 14px;
+  }
+
+  .left-bottom {
+    /* bottom content */
+  }
+  .left-bottom-inner {
+    border-top: 1px solid #DDD0C8;
+    padding-top: 18px;
+  }
+  .hook-text {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 19px;
+    line-height: 1.65;
+    color: #1A0A10;
+    margin-bottom: 16px;
+  }
+  .hook-text strong {
+    font-weight: 600;
+  }
+  .swipe-cta {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B1E2E;
+  }
+
+  /* RIGHT COLUMN */
+  .right-col {
+    width: 300px;
+    flex-shrink: 0;
+    background: #F2EBE4;
+    position: relative;
+    overflow: hidden;
+  }
+  .right-arc-large {
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 440px; height: 440px;
+    border-radius: 50%;
+    background: rgba(107,30,46,0.09);
+    pointer-events: none;
+  }
+  .right-arc-gold {
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(176,120,32,0.07);
+    pointer-events: none;
+  }
+  .right-watermark {
+    position: absolute;
+    bottom: 36px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #B09898;
+  }
+
+  .label {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top-line"></div>
+  <div class="topbar">
+    <span class="topbar-brand">Hospitality SaaS GTM</span>
+    <span class="topbar-count">01 / 11</span>
+  </div>
+
+  <div class="body">
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+      <div class="left-top">
+        <p class="year-label">2026</p>
+        <div class="burg-rule"></div>
+        <h1 class="main-heading">Your Hospitality SaaS Lead Magnets Are Attracting the <em>Wrong Hoteliers</em></h1>
+        <p class="subtitle">And it's costing you more than you think</p>
+      </div>
+      <div class="left-bottom">
+        <div class="left-bottom-inner">
+          <p class="hook-text">Most vendors optimise for <strong>downloads</strong>. The ones winning pipeline optimise for <strong>purchase intent</strong>. There's a big difference.</p>
+          <span class="swipe-cta">Swipe to find out why →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+      <div class="right-arc-large"></div>
+      <div class="right-arc-gold"></div>
+      <span class="right-watermark">Hospitality SaaS GTM</span>
+    </div>
+  </div>
+</div>
+
+<div class="label">Style 4 — Burgundy Editorial</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function resize() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    stage.style.transform = `translate(${(window.innerWidth - 1080 * s) / 2}px, ${(window.innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+</script>
+</body>
+</html>
