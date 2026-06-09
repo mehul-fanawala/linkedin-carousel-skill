@@ -312,7 +312,7 @@ Each style has a genuinely different **layout architecture** — not just differ
 
 ## About The Clueless Company
 
-This skill was built by **Mehul Shah** at [The Clueless Company](https://www.theclueless.company) — a B2B SaaS Revenue Operations consultancy that has worked with 30+ teams across 8+ countries.
+This skill was built by **Mehul Fanawala** at [The Clueless Company](https://www.theclueless.company) — a B2B SaaS Revenue Operations consultancy that has worked with 30+ teams across 8+ countries.
 
 > *"Your B2B SaaS is losing 30% of potential revenue to fixable leaks. We find them. We fix them. Guaranteed."*
 
